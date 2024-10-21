@@ -3,6 +3,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local profilestore = require(Packages.profilestore)
 local promise = require(Packages.promise)
+local PacketLibrary = require(ReplicatedStorage.Shared.Communicate)
 local DataTemplate = require(ReplicatedStorage.Shared.DataTemplate)
 
 local Data = {}
