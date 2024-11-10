@@ -8,20 +8,29 @@
         "$path": "Packages"
       },
       "Shared": {
-        "$path": "src/shared"
+        "$path": "src/Shared"
+      },
+      "Client": {
+        "$path": "src/ReplicatedStorage"
+      }
+    },
+
+    "ServerStorage": {
+      "Server": {
+        "$path": "src/ServerStorage"
       }
     },
 
     "ServerScriptService": {
       "Server": {
-        "$path": "src/server"
+        "$path": "src/ServerScriptService"
       }
     },
 
     "StarterPlayer": {
       "StarterPlayerScripts": {
         "Client": {
-          "$path": "src/client"
+          "$path": "src/StarterPlayerScripts"
         }
       }
     }
