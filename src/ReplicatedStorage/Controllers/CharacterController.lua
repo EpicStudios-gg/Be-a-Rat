@@ -7,7 +7,11 @@ local CharacterController = Knit.CreateController{
 }
 
 function CharacterController:KnitStart()
+    CharacterService = Knit.GetService("CharacterService")
 
+    CharacterService.ResetCamera:Connect(function(newRat: Model)
+        workspace.CurrentCamera.CameraSubject = newRat
+    end)
 end
 
 return CharacterController
