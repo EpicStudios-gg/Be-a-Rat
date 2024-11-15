@@ -22,6 +22,7 @@ Component.defaultProps = {
     Callback = function()
         warn(`ROACT BUTTON: {Component.defaultProps.Text} has no attached callback.`)
     end,
+    LayoutOrder = 1,
 }
 
 function Component:init(props)
@@ -46,7 +47,7 @@ function Component:render()
         BackgroundColor3 = Color3.fromRGB(255, 255, 255),
         BorderColor3 = Color3.fromRGB(0, 0, 0),
         BorderSizePixel = 0,
-        LayoutOrder = 5,
+        LayoutOrder = self.props.LayoutOrder,
         Position = UDim2.fromScale(0.5, -0.05),
         Size = self.props.Size,
       }, {
@@ -87,6 +88,7 @@ function Component:render()
             Size = UDim2.fromScale(1, 1),
             BackgroundTransparency = 1,
             Text = "",
+            ZIndex = 5,
             [Roact.Event.Activated] = self.props.Callback
         })
       })

@@ -1,0 +1,92 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Packages = ReplicatedStorage.Packages
+local Knit = require(Packages.knit)
+local Roact = require(Packages.roact)
+local Components = script.Parent
+
+--> Roact Methods
+local Create = Roact.createElement
+local Ref = Roact.createRef
+local Binding = Roact.createBinding
+local Fragment = Roact.createFragment
+local Context = Roact.createContext
+
+--> Required Frames
+local SidebarButton = require(script.Parent.SidebarButton)
+local CurrencySidebar = require(script.Parent.CurrencySidebar)
+
+local function SidebarFrame(props)
+    return Create("Frame", {
+        AnchorPoint = Vector2.new(0, 0.5),
+        BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+        BackgroundTransparency = 1,
+        BorderColor3 = Color3.fromRGB(0, 0, 0),
+        BorderSizePixel = 0,
+        Position = UDim2.fromScale(0.01, 0.5),
+        Size = UDim2.fromScale(0.15, 0.5),
+      }, {
+        UIListLayout = Create("UIListLayout", {
+          Padding = UDim.new(0.025, 0),
+          HorizontalAlignment = Enum.HorizontalAlignment.Center,
+          SortOrder = Enum.SortOrder.LayoutOrder,
+          VerticalAlignment = Enum.VerticalAlignment.Center,
+        }),
+
+        --> Currencies
+        GemCurrency = Create(CurrencySidebar, {
+            ButtonGradient = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, Color3.fromRGB(0, 187, 255)),
+                ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 255, 255))
+            }),
+            Currency = "0",
+            Image = "",
+            LayoutOrder = 1,
+        }),
+        CashCurrency = Create(CurrencySidebar, {
+            ButtonGradient = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, Color3.fromRGB(26, 255, 0)),
+                ColorSequenceKeypoint.new(1, Color3.fromRGB(154, 255, 123))
+            }),
+            Currency = "0",
+            Image = "",
+            LayoutOrder = 2,
+        }),
+
+        --> Buttons
+
+        ShopButton = Create(SidebarButton, {
+            ButtonGradient = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, Color3.fromRGB(26, 255, 0)),
+                ColorSequenceKeypoint.new(1, Color3.fromRGB(154, 255, 123))
+            }),
+            Text = "SHOP",
+            LayoutOrder = 3,
+        }),
+        SkinsButton = Create(SidebarButton, {
+            ButtonGradient = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, Color3.fromRGB(222, 88, 255)),
+                ColorSequenceKeypoint.new(1, Color3.fromRGB(190, 24, 255))
+            }),
+            Text = "SKINS",
+            LayoutOrder = 4,
+        }),
+        DAILYREWARDS = Create(SidebarButton, {
+            ButtonGradient = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 16)),
+                ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 110, 26))
+            }),
+            Text = "DAILY REWARDS",
+            LayoutOrder = 4,
+        }),
+        TIMEDREWARDS = Create(SidebarButton, {
+            ButtonGradient = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 0, 4)),
+                ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 135, 137))
+            }),
+            Text = "TIMED REWARDS",
+            LayoutOrder = 4,
+        }),
+      })
+end
+
+return SidebarFrame

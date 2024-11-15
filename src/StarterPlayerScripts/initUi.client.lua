@@ -21,6 +21,7 @@ local Rodux = ReplicatedStorage.Client.Rodux
 
 --> Relevant Components
 local BottomButtonFrame = require(UI.BottomButtonFrame)
+local SidebarFrame = require(UI.SidebarFrame)
 
 local HudUi = Create("ScreenGui", {
     ResetOnSpawn = false,
@@ -31,4 +32,14 @@ local HudUi = Create("ScreenGui", {
     BottomButtonFrame = Create(BottomButtonFrame),
 })
 
+local SidebarUi = Create("ScreenGui", {
+    ResetOnSpawn = false,
+    IgnoreGuiInset = true,
+    Name = "Sidebar",
+    ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+}, {
+    SidebarFrame = Create(SidebarFrame)
+})
+
 Roact.mount(HudUi, PlayerGui)
+Roact.mount(SidebarUi, PlayerGui)
