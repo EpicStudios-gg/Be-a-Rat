@@ -1,3 +1,4 @@
+local Debris = game:GetService("Debris")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
@@ -26,6 +27,11 @@ function CharacterService:LoadRat(Player: Player)
     OldChar:Destroy()
 
     self.Client.ResetCamera:Fire(Player, newRat)
+
+    local Forcefield = Instance.new("ForceField")
+    Forcefield.Parent = newRat.HumanoidRootPart
+    Forcefield.Visible = true
+    --Debris:AddItem(Forcefield, 7)
     
 end
 

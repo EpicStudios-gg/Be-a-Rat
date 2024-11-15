@@ -3,6 +3,11 @@
 registry = "test"
 
 [[package]]
+name = "csqrl/sift"
+version = "0.0.9"
+dependencies = []
+
+[[package]]
 name = "evaera/cmdr"
 version = "1.12.0"
 dependencies = []
@@ -15,6 +20,11 @@ dependencies = []
 [[package]]
 name = "joshuaclarkelua/profileservice"
 version = "1.1.1"
+dependencies = []
+
+[[package]]
+name = "mattschrubb/zoneplus"
+version = "3.2.0"
 dependencies = []
 
 [[package]]
@@ -95,4 +105,4 @@ dependencies = []
 [[package]]
 name = "zakary/be-a-rat"
 version = "0.1.0"
-dependencies = [["cmdr", "evaera/cmdr@1.12.0"], ["component", "sleitnick/component@2.4.8"], ["knit", "sleitnick/knit@1.7.0"], ["observers", "sleitnick/observers@0.3.4"], ["profileservice", "joshuaclarkelua/profileservice@1.1.1"], ["promise", "evaera/promise@4.0.0"], ["roact", "roblox/roact@1.4.4"], ["roact-rodux", "roblox/roact-rodux@0.5.1"], ["rodux", "roblox/rodux@3.0.0"], ["table-util", "sleitnick/table-util@1.2.1"], ["timer", "sleitnick/timer@1.1.2"], ["trove", "sleitnick/trove@1.4.0"]]
+dependencies = [["cmdr", "evaera/cmdr@1.12.0"], ["component", "sleitnick/component@2.4.8"], ["knit", "sleitnick/knit@1.7.0"], ["observers", "sleitnick/observers@0.3.4"], ["profileservice", "joshuaclarkelua/profileservice@1.1.1"], ["promise", "evaera/promise@4.0.0"], ["roact", "roblox/roact@1.4.4"], ["roact-rodux", "roblox/roact-rodux@0.5.1"], ["rodux", "roblox/rodux@3.0.0"], ["sift", "csqrl/sift@0.0.9"], ["table-util", "sleitnick/table-util@1.2.1"], ["timer", "sleitnick/timer@1.1.2"], ["trove", "sleitnick/trove@1.4.0"], ["zoneplus", "mattschrubb/zoneplus@3.2.0"]]
