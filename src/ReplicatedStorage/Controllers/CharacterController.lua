@@ -19,7 +19,7 @@ function CharacterController:KnitStart()
         Humanoid.Running:Connect(function(Speed)
             if Speed > 0 then
                 if WalkingAnimation.IsPlaying then return end
-                WalkingAnimation:Play()
+                WalkingAnimation:Play(0.1, 1, 3)
             else
                 WalkingAnimation:Stop()
             end
