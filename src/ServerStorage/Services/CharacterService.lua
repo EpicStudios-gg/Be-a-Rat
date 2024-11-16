@@ -10,7 +10,7 @@ local CharacterService = Knit.CreateService{
     Name = "CharacterService",
     Client = {
         ResetCamera = Knit.CreateSignal(),
-        IsRat = Knit.CreateProperty(false),
+        ResetUI = Knit.CreateSignal(),
     }
 }
 
@@ -20,7 +20,6 @@ end
 
 function CharacterService:LoadRat(Player: Player)
     return Promise.new(function(Resolve, Reject)
-        self.Client.IsRat:SetFor(Player, true)
         local newRat = Rat:Clone()
         local OldChar = Player.Character
         newRat.Parent = workspace
@@ -36,15 +35,16 @@ function CharacterService:LoadRat(Player: Player)
     
         self.Client.ResetCamera:Fire(Player, newRat)
     
-        newRat.Humanoid.Died:Once(function()
-            self.Client.IsRat:SetFor(Player, false)
+        Player.CharacterAdded:Once(function()
+            self.Client.ResetUI:Fire(Player)
         end)
         Resolve(true)
     end)
 end
 
 function CharacterService.Client:LoadRat(Player: Player)
-    return self.Server:LoadRat(Player):await()
+    local Result = self.Server:LoadRat(Player):catch(warn):await()
+    return Result
 end
 
 return CharacterService

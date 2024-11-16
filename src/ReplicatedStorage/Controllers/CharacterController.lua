@@ -2,6 +2,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 
+local Rodux = ReplicatedStorage.Client.Rodux
+
+local HUD = require(Rodux.HUD)
+
 local CharacterController = Knit.CreateController{
     Name = "CharacterController",
 }
@@ -24,6 +28,15 @@ function CharacterController:KnitStart()
                 WalkingAnimation:Stop()
             end
         end)
+    end)
+
+    CharacterService.ResetUI:Connect(function()
+        HUD:dispatch{
+            type = "Update",
+            Sidebar = true,
+            BottomBar = true,
+            PlayButton = true,
+        }
     end)
 end
 
