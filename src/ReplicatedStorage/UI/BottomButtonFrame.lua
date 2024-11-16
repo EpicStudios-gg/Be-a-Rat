@@ -2,6 +2,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
+local RoactRodux = require(Packages["roact-rodux"])
 local Components = script.Parent
 
 --> Roact Methods
@@ -32,6 +33,7 @@ local function BottomBarFrame(props)
             BorderSizePixel = 0,
             Position = UDim2.fromScale(0.5, 0.5),
             Size = UDim2.fromScale(1, 0.5),
+            Visible = props.BottomBar,
           }, {
             UIListLayout = Create("UIListLayout", {
               Padding = UDim.new(0.025, 0),
@@ -73,9 +75,23 @@ local function BottomBarFrame(props)
                 ColorSequenceKeypoint.new(1, Color3.fromRGB(101, 255, 66)),
             }),
             Text = "PLAY",
-            Size = UDim2.fromScale(0.33, 0.45)
+            Size = UDim2.fromScale(0.33, 0.45),
+            Visible = props.PlayButton,
         })
     })
 end
+
+BottomBarFrame = RoactRodux.connect(
+    function(state, props)
+        return {
+            PlayButton = state.PlayButton,
+            BottomBar = state.BottomBar,
+            Sidebar = state.Sidebar
+        }
+    end,
+    function(dispatch)
+
+    end
+)(BottomBarFrame)
 
 return BottomBarFrame

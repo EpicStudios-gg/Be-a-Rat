@@ -3,6 +3,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
+local RoactRodux = require(Packages["roact-rodux"])
 
 --> Roact Methods
 local Create = Roact.createElement
@@ -23,13 +24,24 @@ local Rodux = ReplicatedStorage.Client.Rodux
 local BottomButtonFrame = require(UI.BottomButtonFrame)
 local SidebarFrame = require(UI.SidebarFrame)
 
+--> Relevant Stores
+local HUDStore = require(Rodux.HUD)
+
 local HudUi = Create("ScreenGui", {
     ResetOnSpawn = false,
     IgnoreGuiInset = true,
     Name = "Hud",
     ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 }, {
-    BottomButtonFrame = Create(BottomButtonFrame),
+    StoreProvider = Create(RoactRodux.StoreProvider, {
+        store = HUDStore
+    }, {
+        BottomButtonFrame = Create(BottomButtonFrame, {
+            Sidebar = true,
+            BottomBar = true,
+            PlayButton = true
+        }),
+    })
 })
 
 local SidebarUi = Create("ScreenGui", {
@@ -38,7 +50,15 @@ local SidebarUi = Create("ScreenGui", {
     Name = "Sidebar",
     ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 }, {
-    SidebarFrame = Create(SidebarFrame)
+    StoreProvider = Create(RoactRodux.StoreProvider, {
+        store = HUDStore
+    }, {
+        SidebarFrame = Create(SidebarFrame, {
+            Sidebar = true,
+            BottomBar = true,
+            PlayButton = true
+        })
+    })
 })
 
 Roact.mount(HudUi, PlayerGui)
