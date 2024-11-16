@@ -2,6 +2,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
+local RoactRodux = require(Packages["roact-rodux"])
 local Components = script.Parent
 
 --> Roact Methods
@@ -24,6 +25,7 @@ local function SidebarFrame(props)
         BorderSizePixel = 0,
         Position = UDim2.fromScale(0.01, 0.5),
         Size = UDim2.fromScale(0.15, 0.5),
+        Visible = props.Sidebar
       }, {
         UIListLayout = Create("UIListLayout", {
           Padding = UDim.new(0.025, 0),
@@ -88,5 +90,20 @@ local function SidebarFrame(props)
         }),
       })
 end
+
+SidebarFrame = RoactRodux.connect(
+    function(state, props)
+        return {
+            PlayButton = state.PlayButton,
+            BottomBar = state.BottomBar,
+            Sidebar = state.Sidebar
+        }
+    end,
+    function(dispatch)
+        return {
+
+        }
+    end
+)(SidebarFrame)
 
 return SidebarFrame

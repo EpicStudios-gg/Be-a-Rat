@@ -4,6 +4,10 @@ local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
 local RoactRodux = require(Packages["roact-rodux"])
 local Components = script.Parent
+local Rodux = script.Parent.Parent.Rodux
+
+--> Knit Services
+local CharacterService = Knit.GetService("CharacterService")
 
 --> Roact Methods
 local Create = Roact.createElement
@@ -14,6 +18,9 @@ local Context = Roact.createContext
 
 --> Required Frames
 local BottomBarButton = require(script.Parent.BottomBarButton)
+
+--> Required Rodux Stores
+local HUD = require(Rodux.HUD)
 
 local function BottomBarFrame(props)
     return Create("Frame", {
@@ -77,6 +84,26 @@ local function BottomBarFrame(props)
             Text = "PLAY",
             Size = UDim2.fromScale(0.33, 0.45),
             Visible = props.PlayButton,
+            Callback = function()
+                CharacterService:LoadRat():andThen(function(Result)
+                    warn(Result)
+                    if Result then
+                        HUD:dispatch{
+                            type = "Update",
+                            Sidebar = false,
+                            PlayButton = false,
+                            BottomBar = true
+                        }
+                    else
+                        HUD:dispatch{
+                            type = "Update",
+                            Sidebar = true,
+                            PlayButton = true,
+                            BottomBar = true
+                        }
+                    end
+                end)
+            end,
         })
     })
 end
@@ -90,7 +117,9 @@ BottomBarFrame = RoactRodux.connect(
         }
     end,
     function(dispatch)
-
+        return {
+            
+        }
     end
 )(BottomBarFrame)
 

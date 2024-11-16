@@ -23,6 +23,7 @@ Component.defaultProps = {
         warn(`ROACT BUTTON: {Component.defaultProps.Text} has no attached callback.`)
     end,
     LayoutOrder = 1,
+    Visible = true,
 }
 
 function Component:init(props)
@@ -50,6 +51,7 @@ function Component:render()
         LayoutOrder = self.props.LayoutOrder,
         Position = UDim2.fromScale(0.5, -0.05),
         Size = self.props.Size,
+        Visible = self.props.Visible,
       }, {
         UICorner = Create("UICorner", {
           CornerRadius = UDim.new(0.1, 0),

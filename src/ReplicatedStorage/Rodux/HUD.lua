@@ -8,10 +8,15 @@ local DefaultState = {
     PlayButton = true,
 }
 
-local function Reducer(action, State)
+local function Reducer(State, action)
     State = State or DefaultState
 
     --> Any action reducers here.
+    if action.type == 'Update' then
+        State.Sidebar = action.Sidebar
+        State.BottomBar = action.BottomBar
+        State.PlayButton = action.PlayButton
+    end
     
     return State
 end
