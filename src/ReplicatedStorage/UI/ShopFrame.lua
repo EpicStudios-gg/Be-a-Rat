@@ -4,6 +4,8 @@ local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
 local RoactRodux = require(Packages["roact-rodux"])
 local Components = script.Parent
+local Rodux = script.Parent.Parent.Rodux
+local Sounds = require(ReplicatedStorage.Shared.Sounds)
 
 --> Roact Methods
 local Create = Roact.createElement
@@ -17,12 +19,32 @@ local CloseButton = require(Components.CloseButton)
 local NavBarButton = require(Components.NavbarButton)
 local FrameTitle = require(Components.FrameTitle)
 
-local function Component(props)
+--> RoduxStores
+local ShopRodux = require(Rodux.Shop)
+
+local Component = Roact.Component:extend("ShopFrame")
+
+--> Spring Setup
+
+function Component:init(props)
+
+end
+
+function Component:didMount()
+
+end
+
+function Component:willUpdate(NextProps, NextState)
+
+end
+
+function Component:render(props)
     return Create("Frame", {
         Size = UDim2.fromScale(0.74, 0.74),
         Position = UDim2.fromScale(0.5, 0.5),
         AnchorPoint = Vector2.new(0.5, 0.5),
-        Visible = props.Visible
+        Visible = self.props.Visible,
+        BackgroundColor3 = Color3.fromRGB(255, 255, 255)
     }, {
         Gradient = Create("UIGradient", {
             Color = ColorSequence.new({
@@ -38,7 +60,13 @@ local function Component(props)
             Thickness = 2.5,
         }),
         Close = Create(CloseButton, {
-
+            Callback = function()
+                ShopRodux:dispatch{
+                    type = "Update",
+                    Visible = false,
+                }
+                Sounds.Click:Play()
+            end,
         }),
         NavBar = Create("Frame", {
             Size = UDim2.fromScale(0.5, 0.1),
@@ -79,9 +107,7 @@ Component = RoactRodux.connect(
         }
     end,
     function(dispatch)
-        return {
 
-        }
     end
 )(Component)
 

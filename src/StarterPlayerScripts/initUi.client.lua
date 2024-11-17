@@ -73,10 +73,11 @@ local ShopUi = Create("ScreenGui", {
         store = ShopStore
     }, {
         ShopFrame = Create(ShopFrame, {
-            
+            Visible = false,
         })
     })
 })
 
 Roact.mount(HudUi, PlayerGui)
 Roact.mount(SidebarUi, PlayerGui)
+Roact.mount(ShopUi, PlayerGui)

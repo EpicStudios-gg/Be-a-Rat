@@ -6,7 +6,7 @@ local DefaultState = {
     Visible = false,
 }
 
-local function Reducer(action, State)
+local function Reducer(State, action)
     State = State or DefaultState
     
     --> Any action reducers here.

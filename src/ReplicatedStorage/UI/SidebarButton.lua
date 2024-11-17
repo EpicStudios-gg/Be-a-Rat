@@ -2,6 +2,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
+local Hooks = require(Packages["roact-hooks"])
+local Spring = require(Packages["roact-spring"])
 
 --> Roact Methods
 local Create = Roact.createElement

@@ -2,6 +2,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
+local Sounds = require(ReplicatedStorage.Shared.Sounds)
 
 --> Roact Methods
 local Create = Roact.createElement
@@ -79,6 +80,15 @@ function Component:render()
         Thickness = 2.5,
       }),
     }),
+    Create("TextButton", {
+      Size = UDim2.fromScale(1, 1),
+      BackgroundTransparency = 1,
+      Text = "",
+      [Roact.Event.Activated] = self.props.Callback,
+      [Roact.Event.MouseEnter] = function()
+        Sounds.Hover:Play()
+      end,  
+    })
   })
 end
 

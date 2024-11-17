@@ -3,7 +3,9 @@ local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
 local RoactRodux = require(Packages["roact-rodux"])
+local Sounds = require(ReplicatedStorage.Shared.Sounds)
 local Components = script.Parent
+local Rodux = script.Parent.Parent.Rodux
 
 --> Roact Methods
 local Create = Roact.createElement
@@ -15,6 +17,9 @@ local Context = Roact.createContext
 --> Required Frames
 local SidebarButton = require(script.Parent.SidebarButton)
 local CurrencySidebar = require(script.Parent.CurrencySidebar)
+
+--> RoduxStores
+local ShopRodux = require(Rodux.Shop)
 
 local function SidebarFrame(props)
     return Create("Frame", {
@@ -63,6 +68,12 @@ local function SidebarFrame(props)
             }),
             Text = "SHOP",
             LayoutOrder = 3,
+            Callback = function()
+                ShopRodux:dispatch{
+                    type = "ButtonPress"
+                }
+                Sounds.Click:Play()
+            end,    
         }),
         SkinsButton = Create(SidebarButton, {
             ButtonGradient = ColorSequence.new({
