@@ -5,12 +5,31 @@ local Knit = require(Packages.knit)
 local Promise = require(Packages.promise)
 local Rat = ReplicatedStorage.Assets.RatRig
 
+--> Sanity Check
+local function isTouchValid(character, part)
+    local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+    if not humanoidRootPart then return false end
+
+    local characterSize = character:GetExtentsSize()
+    local maxDimension = math.max(characterSize.X, characterSize.Y, characterSize.Z)
+
+    local distance = (humanoidRootPart.Position - part.Position).Magnitude
+
+    local threshold = maxDimension * 1.5
+
+    if distance <= threshold then
+        return true
+    else
+        return false
+    end
+end
 
 local CharacterService = Knit.CreateService{
     Name = "CharacterService",
     Client = {
         ResetCamera = Knit.CreateSignal(),
         ResetUI = Knit.CreateSignal(),
+        Size = Knit.CreateProperty(1),
     }
 }
 
@@ -40,6 +59,11 @@ function CharacterService:LoadRat(Player: Player)
         end)
         Resolve(true)
     end)
+end
+
+function CharacterService.Client:EatFood(Player: Player, Food: Instance)
+    local Character = Player.Character
+
 end
 
 function CharacterService.Client:LoadRat(Player: Player)

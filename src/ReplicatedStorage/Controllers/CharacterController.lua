@@ -8,6 +8,7 @@ local HUD = require(Rodux.HUD)
 
 local CharacterController = Knit.CreateController{
     Name = "CharacterController",
+    IsRat = false,
 }
 
 function CharacterController:KnitStart()
@@ -28,6 +29,7 @@ function CharacterController:KnitStart()
                 WalkingAnimation:Stop()
             end
         end)
+        self.IsRat = true
     end)
 
     CharacterService.ResetUI:Connect(function()
@@ -37,6 +39,7 @@ function CharacterController:KnitStart()
             BottomBar = true,
             PlayButton = true,
         }
+        self.IsRat = false
     end)
 end
 
