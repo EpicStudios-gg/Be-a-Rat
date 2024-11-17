@@ -6,14 +6,14 @@ local Promise = require(Packages.promise)
 local Rat = ReplicatedStorage.Assets.RatRig
 
 --> Sanity Check
-local function isTouchValid(character, part)
-    local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+local function isTouchValid(Character, PartPos)
+    local humanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
     if not humanoidRootPart then return false end
 
-    local characterSize = character:GetExtentsSize()
+    local characterSize = Character:GetExtentsSize()
     local maxDimension = math.max(characterSize.X, characterSize.Y, characterSize.Z)
 
-    local distance = (humanoidRootPart.Position - part.Position).Magnitude
+    local distance = (humanoidRootPart.Position - PartPos).Magnitude
 
     local threshold = maxDimension * 1.5
 
@@ -63,7 +63,15 @@ end
 
 function CharacterService.Client:EatFood(Player: Player, Food: Instance)
     local Character = Player.Character
+    local FoodPos = Food:GetPivot().Position
 
+    if isTouchValid(Character, FoodPos) then 
+        print("Rat is actually near")
+    else
+        warn("Rat is nowhere near")
+        return false
+    end
+    return true
 end
 
 function CharacterService.Client:LoadRat(Player: Player)
