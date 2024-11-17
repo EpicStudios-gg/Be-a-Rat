@@ -2,6 +2,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
+local Sounds = require(ReplicatedStorage.Shared.Sounds)
 
 --> Roact Methods
 local Create = Roact.createElement
@@ -21,6 +22,7 @@ Component.defaultProps = {
     Size = UDim2.fromScale(0.33, 0.45),
     Callback = function()
         warn(`ROACT BUTTON: {Component.defaultProps.Text} has no attached callback.`)
+        Sounds.Click:Play()
     end,
     LayoutOrder = 1,
     Visible = true,

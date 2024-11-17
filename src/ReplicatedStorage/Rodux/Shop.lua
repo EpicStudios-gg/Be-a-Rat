@@ -8,8 +8,13 @@ local DefaultState = {
 
 local function Reducer(action, State)
     State = State or DefaultState
-
+    
     --> Any action reducers here.
+    if action.type == "Update" then
+        State.Visible = action.Visible
+    elseif action.type == "ButtonPress" then
+        State.Visible = not State.Visible
+    end
 
     return State
 end

@@ -23,9 +23,11 @@ local Rodux = ReplicatedStorage.Client.Rodux
 --> Relevant Components
 local BottomButtonFrame = require(UI.BottomButtonFrame)
 local SidebarFrame = require(UI.SidebarFrame)
+local ShopFrame = require(UI.ShopFrame)
 
 --> Relevant Stores
 local HUDStore = require(Rodux.HUD)
+local ShopStore = require(Rodux.Shop)
 
 local HudUi = Create("ScreenGui", {
     ResetOnSpawn = false,
@@ -57,6 +59,21 @@ local SidebarUi = Create("ScreenGui", {
             Sidebar = true,
             BottomBar = true,
             PlayButton = true
+        })
+    })
+})
+
+local ShopUi = Create("ScreenGui", {
+    ResetOnSpawn = false,
+    IgnoreGuiInset = false,
+    Name = "Shop",
+    ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+}, {
+    StoreProvider = Create(RoactRodux.StoreProvider, {
+        store = ShopStore
+    }, {
+        ShopFrame = Create(ShopFrame, {
+            
         })
     })
 })
