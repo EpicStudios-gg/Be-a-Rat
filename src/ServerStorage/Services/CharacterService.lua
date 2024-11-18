@@ -3,6 +3,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Promise = require(Packages.promise)
+local Sizing = require(ReplicatedStorage.Shared.Sizing)
 local Rat = ReplicatedStorage.Assets.RatRig
 
 --> Sanity Check
@@ -67,6 +68,16 @@ function CharacterService.Client:EatFood(Player: Player, Food: Instance)
 
     if isTouchValid(Character, FoodPos) then 
         print("Rat is actually near")
+
+        --> This will NOT happen eventually.
+        local FoodAmount = Sizing(Food:GetAttribute("Size"))
+        local FoodEaten = self.Size:GetFor(Player)
+        local newSize = Sizing(FoodEaten + FoodAmount)
+        self.Size:SetFor(Player, FoodAmount + FoodEaten)
+
+        Food:Destroy()
+
+        Player.Character:ScaleTo(newSize)
     else
         warn("Rat is nowhere near")
         return false

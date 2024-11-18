@@ -86,7 +86,6 @@ local function BottomBarFrame(props)
             Visible = props.PlayButton,
             Callback = function()
                 CharacterService:LoadRat():andThen(function(Result)
-                    warn(Result)
                     if Result then
                         HUD:dispatch{
                             type = "Update",

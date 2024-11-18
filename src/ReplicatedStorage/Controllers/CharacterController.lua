@@ -1,8 +1,10 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 
 local Rodux = ReplicatedStorage.Client.Rodux
+local Sounds = require(ReplicatedStorage.Shared.Sounds)
 
 local HUD = require(Rodux.HUD)
 
@@ -13,6 +15,8 @@ local CharacterController = Knit.CreateController{
 
 function CharacterController:KnitStart()
     CharacterService = Knit.GetService("CharacterService")
+    Sounds.LobbyMusic:Play()
+    Sounds.MatchMusic:Play()
 
     --> Sets up new rat!
     CharacterService.ResetCamera:Connect(function(newRat: Model)
@@ -30,6 +34,8 @@ function CharacterController:KnitStart()
             end
         end)
         self.IsRat = true
+        TweenService:Create(Sounds.LobbyMusic, TweenInfo.new(0.25), {Volume = 0}):Play()
+        TweenService:Create(Sounds.MatchMusic, TweenInfo.new(0.25), {Volume = 0.5}):Play()
     end)
 
     CharacterService.ResetUI:Connect(function()
@@ -40,6 +46,8 @@ function CharacterController:KnitStart()
             PlayButton = true,
         }
         self.IsRat = false
+        TweenService:Create(Sounds.LobbyMusic, TweenInfo.new(0.25), {Volume = 0.5}):Play()
+        TweenService:Create(Sounds.MatchMusic, TweenInfo.new(0.25), {Volume = 0}):Play()
     end)
 end
 

@@ -4,6 +4,7 @@ local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
 local Hooks = require(Packages["roact-hooks"])
 local Spring = require(Packages["roact-spring"])
+local Sounds = require(ReplicatedStorage.Shared.Sounds)
 
 --> Roact Methods
 local Create = Roact.createElement
@@ -88,7 +89,10 @@ function Component:render()
       Text = "",
       Size = UDim2.fromScale(1, 1),
       BackgroundTransparency = 1,
-      [Roact.Event.Activated] = self.props.Callback
+      [Roact.Event.Activated] = self.props.Callback,
+      [Roact.Event.MouseEnter] = function()
+        Sounds.Hover:Play()
+      end,
     })
   })
 end

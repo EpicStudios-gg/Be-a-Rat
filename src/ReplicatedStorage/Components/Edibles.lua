@@ -1,3 +1,4 @@
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Component = require(Packages.component)
@@ -5,16 +6,57 @@ local Knit = require(Packages.knit)
 local Trove = require(Packages.trove)
 local Roact = require(Packages.roact)
 
+local Create = Roact.createElement
+
+local SizeTxt = require(ReplicatedStorage.Client.UI.SizeTxt)
+
 local Edible = Component.new { Tag = "Food" }
 
 function Edible:Construct()
     self._trove = Trove.new()
 
     CharacterService = Knit.GetService("CharacterService")
+
+    self.Part = Instance.new("Part")
+    self.Part.Parent = self.Instance
+    self.Part.Transparency = 1
+    self.Part.CanCollide = false
+    self.Part.Anchored = true
+    self.Part.Size = if self.Instance:IsA("Model") then self.Instance:GetExtentsSize() else self.Instance.Size
+    self.Part.CFrame = self.Instance:GetPivot()
+
+    self.Eaten = false
 end
 
 function Edible:Start()
-    
+    self.ui = Create(SizeTxt, {
+        Size = self.Instance:GetAttribute("Size"),
+        Adornee = self.Instance,
+        PlayerSize = 1,
+
+    })
+
+    self.mounted = Roact.mount(self.ui, Players.LocalPlayer:WaitForChild("PlayerGui"))
+
+    self._trove:Add(CharacterService.Size:Observe(function(Size)
+        Roact.update(self.mounted, Create(SizeTxt, {
+            Size = self.Instance:GetAttribute("Size"),
+            Adornee = self.Instance,
+            PlayerSize = Size
+        }))
+    end))
+    self._trove:Add(function()
+        Roact.unmount(self.mounted)
+    end)
+    self._trove:Connect(self.Part.Touched, function(BodyPart: BasePart)
+        if not BodyPart:IsDescendantOf(Players.LocalPlayer.Character) then return end
+        if self.Eaten then return end
+        CharacterService:EatFood(self.Instance):andThen(function(Result)
+            if Result then
+                self.Eaten = true
+            end
+        end)
+    end)
 end
 
 function Edible:Stop()
