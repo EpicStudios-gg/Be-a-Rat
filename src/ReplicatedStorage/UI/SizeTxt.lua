@@ -23,7 +23,7 @@ local function Component(props)
             Text = Size,
             BackgroundTransparency = 1,
             FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
-            TextColor3 = if PlayerSize > Size then Color3.fromRGB(0, 255, 0) else Color3.fromRGB(255, 0, 0)
+            TextColor3 = if PlayerSize >= Size then Color3.fromRGB(0, 255, 0) else Color3.fromRGB(255, 0, 0)
         }, {
             Stroke = Create('UIStroke', {
                 Thickness = 2,

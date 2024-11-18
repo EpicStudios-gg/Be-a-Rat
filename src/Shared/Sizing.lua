@@ -1,5 +1,5 @@
 local MAX_SIZE = 15
-local a = 3
+local a = 1.25
 local b = 1
 
 local function calculateRatSize(foodEaten)
