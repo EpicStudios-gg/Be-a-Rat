@@ -1,18 +1,20 @@
 local Debris = game:GetService("Debris")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Promise = require(Packages.promise)
+local TblUtil = require(Packages["table-util"])
 local Sizing = require(ReplicatedStorage.Shared.Sizing)
 local Rat = ReplicatedStorage.Assets.RatRig
 
 --> Sanity Check
-local function isTouchValid(Character, PartPos)
+local function isTouchValid(Character, PartPos, Sizing_)
     local humanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
     if not humanoidRootPart then return false end
 
     local characterSize = Character:GetExtentsSize()
-    local maxDimension = math.max(characterSize.X, characterSize.Y, characterSize.Z)
+    local maxDimension = math.max(characterSize.X, characterSize.Y, characterSize.Z)*Sizing(Sizing_)
 
     local distance = (humanoidRootPart.Position - PartPos).Magnitude
 
@@ -31,7 +33,11 @@ local CharacterService = Knit.CreateService{
         ResetCamera = Knit.CreateSignal(),
         ResetUI = Knit.CreateSignal(),
         Size = Knit.CreateProperty(1),
-    }
+        Sizes = Knit.CreateProperty({
+
+        }),
+    },
+    Sizes = {}
 }
 
 function CharacterService:KnitStart()
@@ -52,8 +58,14 @@ function CharacterService:LoadRat(Player: Player)
         newRat:PivotTo(Location)
     
         OldChar:Destroy()
+        self.Sizes[Player.Name] = 1
     
         self.Client.ResetCamera:Fire(Player, newRat)
+
+        Player.Character.Humanoid.Died:Once(function()
+            self.Sizes[Player.Name] = nil
+            self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
+        end)
     
         Player.CharacterAdded:Once(function()
             self.Client.ResetUI:Fire(Player)
@@ -66,7 +78,7 @@ function CharacterService.Client:EatFood(Player: Player, Food: Instance)
     local Character = Player.Character
     local FoodPos = Food:GetPivot().Position
 
-    if isTouchValid(Character, FoodPos) then 
+    if isTouchValid(Character, FoodPos, self.Server.Sizes[Player.Name]) then 
         print("Rat is actually near")
 
         --> This will NOT happen eventually.
@@ -74,15 +86,16 @@ function CharacterService.Client:EatFood(Player: Player, Food: Instance)
         local FoodEaten = self.Size:GetFor(Player)
         local newSize = Sizing(FoodEaten + FoodAmount)
         self.Size:SetFor(Player, FoodAmount + FoodEaten)
+        self.Server.Sizes[Player.Name] = newSize
+        self.Sizes:Set(TblUtil.Copy(self.Server.Sizes, true))
 
         Food:Destroy()
 
-        Player.Character:ScaleTo(newSize)
+        return true
     else
         warn("Rat is nowhere near")
         return false
     end
-    return true
 end
 
 function CharacterService.Client:LoadRat(Player: Player)

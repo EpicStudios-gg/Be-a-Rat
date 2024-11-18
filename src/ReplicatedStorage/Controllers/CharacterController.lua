@@ -1,7 +1,10 @@
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
+
+local Sizing = require(ReplicatedStorage.Shared.Sizing)
 
 local Rodux = ReplicatedStorage.Client.Rodux
 local Sounds = require(ReplicatedStorage.Shared.Sounds)
@@ -48,6 +51,20 @@ function CharacterController:KnitStart()
         self.IsRat = false
         TweenService:Create(Sounds.LobbyMusic, TweenInfo.new(0.25), {Volume = 0.5}):Play()
         TweenService:Create(Sounds.MatchMusic, TweenInfo.new(0.25), {Volume = 0}):Play()
+    end)
+
+    CharacterService.Sizes:Observe(function(PlayerSizes: {["Player"]: number})
+        warn(PlayerSizes)
+        for _,Player in (Players:GetPlayers()) do
+            task.spawn(function()
+                local Char = Player.Character or Player.CharacterAdded:Wait()
+                if PlayerSizes[Player.Name] then
+                    Char:ScaleTo(Sizing(PlayerSizes[Player.Name]))
+                else
+                    Char:ScaleTo(1)
+                end
+            end)
+        end
     end)
 end
 
