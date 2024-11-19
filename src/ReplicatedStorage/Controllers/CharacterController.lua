@@ -54,7 +54,6 @@ function CharacterController:KnitStart()
     end)
 
     CharacterService.Sizes:Observe(function(PlayerSizes: {["Player"]: number})
-        warn(PlayerSizes)
         for _,Player in (Players:GetPlayers()) do
             task.spawn(function()
                 local Char = Player.Character or Player.CharacterAdded:Wait()

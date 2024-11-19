@@ -18,7 +18,7 @@ local function isTouchValid(Character, PartPos, Sizing_)
 
     local distance = (humanoidRootPart.Position - PartPos).Magnitude
 
-    local threshold = maxDimension * 1.5
+    local threshold = maxDimension * 3
 
     if distance <= threshold then
         return true
@@ -77,7 +77,7 @@ end
 function CharacterService.Client:EatFood(Player: Player, Food: Instance)
     local Character = Player.Character
     local FoodPos = Food:GetPivot().Position
-
+    if Food:GetAttribute("Size") > self.Size:GetFor(Player) then return false end
     if isTouchValid(Character, FoodPos, self.Server.Sizes[Player.Name]) then 
         print("Rat is actually near")
 
@@ -85,7 +85,8 @@ function CharacterService.Client:EatFood(Player: Player, Food: Instance)
         local FoodAmount = Sizing(Food:GetAttribute("Size"))
         local FoodEaten = self.Size:GetFor(Player)
         local newSize = Sizing(FoodEaten + FoodAmount)
-        self.Size:SetFor(Player, FoodAmount + FoodEaten)
+        self.Size:SetFor(Player, Food:GetAttribute("Size") + FoodEaten)
+        Player.leaderstats.Size.Value = Food:GetAttribute("Size")  + FoodEaten
         self.Server.Sizes[Player.Name] = newSize
         self.Sizes:Set(TblUtil.Copy(self.Server.Sizes, true))
 
