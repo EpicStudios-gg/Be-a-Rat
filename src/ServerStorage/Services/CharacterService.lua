@@ -1,6 +1,7 @@
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Promise = require(Packages.promise)
@@ -18,13 +19,43 @@ local function isTouchValid(Character, PartPos, Sizing_)
 
     local distance = (humanoidRootPart.Position - PartPos).Magnitude
 
-    local threshold = maxDimension * 3
+    local threshold = maxDimension * 4
 
     if distance <= threshold then
         return true
     else
         return false
     end
+end
+
+local function isValid(Character, Part, Sizing_)
+    local CharacterSize = Character:GetExtentsSize()*Sizing(Sizing_)
+    local CharacterPivotPoint = Character:GetPivot() + Vector3.new(0, Character.Humanoid.HipHeight*Sizing(Sizing_), 0)
+
+    local OverlapParams = OverlapParams.new()
+    OverlapParams.FilterDescendantsInstances = {Part}
+    OverlapParams.FilterType = Enum.RaycastFilterType.Include
+    OverlapParams.MaxParts = 1
+
+    local PartTest = Instance.new("Part")
+    PartTest.Anchored = true
+    PartTest.Parent = workspace
+    PartTest.CanCollide = false
+    PartTest.Size = CharacterSize*2
+    PartTest.CFrame = CharacterPivotPoint
+
+    local Result = workspace:GetPartBoundsInBox(CharacterPivotPoint, CharacterSize*1.5, OverlapParams)
+
+    if #Result > 0 then
+        return true
+    else
+        return false
+    end
+end
+
+local function newIsValid(Player: Player, Food: Instance)
+    local Part = workspace.FollowerParts:FindFirstChild(Player.Name)
+    local TouchingParts = Part:GetTouchingParts()
 end
 
 local CharacterService = Knit.CreateService{
@@ -37,16 +68,17 @@ local CharacterService = Knit.CreateService{
 
         }),
     },
-    Sizes = {}
+    Sizes = {},
+    RatSquareFunctions = {},
 }
 
 function CharacterService:KnitStart()
-
+    
 end
 
 function CharacterService:LoadRat(Player: Player)
     return Promise.new(function(Resolve, Reject)
-        local newRat = Rat:Clone()
+        local newRat: Model = Rat:Clone()
         local OldChar = Player.Character
         newRat.Parent = workspace
     
@@ -61,11 +93,12 @@ function CharacterService:LoadRat(Player: Player)
         self.Sizes[Player.Name] = 1
     
         self.Client.ResetCamera:Fire(Player, newRat)
-
+        
         Player.Character.Humanoid.Died:Once(function()
             self.Sizes[Player.Name] = nil
             self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
         end)
+
     
         Player.CharacterAdded:Once(function()
             self.Client.ResetUI:Fire(Player)

@@ -1,12 +1,9 @@
-local BASE_GROWTH = 1.05  -- Base multiplier for growth
-local GROWTH_EXPONENT = 0.8  -- Controls diminishing returns
-local MAX_SIZE = 1e6  -- Maximum size achievable
+local BASE_INCREMENT = 0.001  -- Base amount of growth for small sizes
+local GROWTH_DECAY = 0.5  -- Controls how quickly growth slows as size increases
+local MAX_SIZE = 35  -- Maximum size achievable
 
-local function calculateRatSize(currentSize, foodSize)
-    -- Growth factor scales based on current size and food size
-    local growth = (foodSize^GROWTH_EXPONENT) * BASE_GROWTH
-    local newSize = currentSize + growth
-    return math.min(newSize, MAX_SIZE)
+local function calculateRatSize(currentSize)
+    return math.min(1 + (currentSize*0.1), MAX_SIZE)
 end
 
 return calculateRatSize

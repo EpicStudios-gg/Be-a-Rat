@@ -22,8 +22,13 @@ function Edible:Construct()
     self.Part.Transparency = 1
     self.Part.CanCollide = false
     self.Part.Anchored = true
-    self.Part.Size = if self.Instance:IsA("Model") then self.Instance:GetExtentsSize() else self.Instance.Size
     self.Part.CFrame = self.Instance:GetPivot()
+    self._trove:Add(self.Part)
+    if self.Instance:IsA("Model") then
+        self._trove:Connect(self.Instance.ChildAdded, function()
+            self.Part.Size = if self.Instance:IsA("Model") then self.Instance:GetExtentsSize() else self.Instance.Size
+        end)
+    end
 
     self.Eaten = false
 end
@@ -35,6 +40,8 @@ function Edible:Start()
         PlayerSize = 1,
 
     })
+    
+    self.Part.Size = if self.Instance:IsA("Model") then self.Instance:GetExtentsSize() else self.Instance.Size
 
     self.mounted = Roact.mount(self.ui, Players.LocalPlayer:WaitForChild("PlayerGui"))
 
