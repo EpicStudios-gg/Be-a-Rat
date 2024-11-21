@@ -58,6 +58,7 @@ function CharacterController:KnitStart()
             task.spawn(function()
                 local Char = Player.Character or Player.CharacterAdded:Wait()
                 if PlayerSizes[Player.Name] then
+                    print(PlayerSizes)
                     Char:ScaleTo(Sizing(PlayerSizes[Player.Name]))
                 else
                     Char:ScaleTo(1)

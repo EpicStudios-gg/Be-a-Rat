@@ -1,9 +1,22 @@
-local BASE_INCREMENT = 0.001  -- Base amount of growth for small sizes
-local GROWTH_DECAY = 0.5  -- Controls how quickly growth slows as size increases
-local MAX_SIZE = 35  -- Maximum size achievable
+-- Function to calculate level based on XP
+local function getLevelFromXP(xp)
+    local maxLevel = 35 -- Maximum level cap
+    local maxXP = 500000 -- XP required to reach max level
+    local exponent = 0.5 -- Lower exponent for much slower growth
+    local k = (maxLevel - 1) / (math.log(maxXP + 1) ^ exponent) -- Recalculate scaling factor
+    k = k/10
 
-local function calculateRatSize(currentSize)
-    return math.min(1 + (currentSize*0.1), MAX_SIZE)
+    -- Calculate level using the slower progressive formula
+    local level = k * (math.log(xp + 1) ^ exponent) + 1
+
+    -- Ensure level doesn't exceed the maximum level
+    if level > maxLevel then
+        level = maxLevel
+    end
+
+    print(level)
+
+    return level
 end
 
-return calculateRatSize
+return getLevelFromXP

@@ -73,7 +73,7 @@ local CharacterService = Knit.CreateService{
 }
 
 function CharacterService:KnitStart()
-    
+
 end
 
 function CharacterService:LoadRat(Player: Player)
@@ -115,9 +115,9 @@ function CharacterService.Client:EatFood(Player: Player, Food: Instance)
         print("Rat is actually near")
 
         --> This will NOT happen eventually.
-        local FoodAmount = Sizing(Food:GetAttribute("Size"))
+        local FoodAmount = Food:GetAttribute("Size")
         local FoodEaten = self.Size:GetFor(Player)
-        local newSize = Sizing(FoodEaten + FoodAmount)
+        local newSize = FoodEaten + FoodAmount
         self.Size:SetFor(Player, Food:GetAttribute("Size") + FoodEaten)
         Player.leaderstats.Size.Value = Food:GetAttribute("Size")  + FoodEaten
         self.Server.Sizes[Player.Name] = newSize
