@@ -5,6 +5,7 @@ local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 
 local Sizing = require(ReplicatedStorage.Shared.Sizing)
+local Scale = require(ReplicatedStorage.Shared.Resize)
 
 local Rodux = ReplicatedStorage.Client.Rodux
 local Sounds = require(ReplicatedStorage.Shared.Sounds)
@@ -36,6 +37,9 @@ function CharacterController:KnitStart()
                 WalkingAnimation:Stop()
             end
         end)
+        newRat.Changed:Connect(function()
+            Humanoid.WalkSpeed = 55
+        end)
         self.IsRat = true
         TweenService:Create(Sounds.LobbyMusic, TweenInfo.new(0.25), {Volume = 0}):Play()
         TweenService:Create(Sounds.MatchMusic, TweenInfo.new(0.25), {Volume = 0.5}):Play()
@@ -58,10 +62,13 @@ function CharacterController:KnitStart()
             task.spawn(function()
                 local Char = Player.Character or Player.CharacterAdded:Wait()
                 if PlayerSizes[Player.Name] then
-                    print(PlayerSizes)
-                    Char:ScaleTo(Sizing(PlayerSizes[Player.Name]))
-                else
-                    Char:ScaleTo(1)
+                    if Player == Players.LocalPlayer then
+                        Char:ScaleTo(Sizing(PlayerSizes[Player.Name]))
+                    else
+                        Scale(Char.Cylinder, Sizing(PlayerSizes[Player.Name]))
+                    end
+                --[[else
+                    Char:ScaleTo(1)]]
                 end
             end)
         end
