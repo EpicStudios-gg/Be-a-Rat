@@ -112,7 +112,6 @@ function CharacterService.Client:EatFood(Player: Player, Food: Instance)
     local FoodPos = Food:GetPivot().Position
     if Food:GetAttribute("Size") > self.Size:GetFor(Player) then return false end
     if isTouchValid(Character, FoodPos, self.Server.Sizes[Player.Name]) then 
-        print("Rat is actually near")
 
         --> This will NOT happen eventually.
         local FoodAmount = Food:GetAttribute("Size")
@@ -133,7 +132,7 @@ function CharacterService.Client:EatFood(Player: Player, Food: Instance)
 end
 
 function CharacterService.Client:LoadRat(Player: Player)
-    local Result = self.Server:LoadRat(Player):catch(warn):await()
+    local Result, Msg = self.Server:LoadRat(Player):catch(warn):await()
     return Result
 end
 

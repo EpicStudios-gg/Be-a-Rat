@@ -1,5 +1,6 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SoundService = game:GetService("SoundService")
 local Packages = ReplicatedStorage.Packages
 local Component = require(Packages.component)
 local Knit = require(Packages.knit)
@@ -61,6 +62,7 @@ function Edible:Start()
         CharacterService:EatFood(self.Instance):andThen(function(Result)
             if Result then
                 self.Eaten = true
+                SoundService.EatSound:Play()
             end
         end)
     end)
