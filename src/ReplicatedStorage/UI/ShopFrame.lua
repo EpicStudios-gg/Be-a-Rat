@@ -46,6 +46,38 @@ function Component:render(props)
         Visible = self.props.Visible,
         BackgroundColor3 = Color3.fromRGB(255, 255, 255)
     }, {
+        PurchasingFrame = Create("ScrollingFrame", {
+            Size = UDim2.fromScale(0.95, 0.75),
+            Position = UDim2.fromScale(0.5, 0.2),
+            AnchorPoint = Vector2.new(0.5, 0),
+            BackgroundTransparency = 1,
+            ScrollingDirection = Enum.ScrollingDirection.X,
+            AutomaticCanvasSize = Enum.AutomaticSize.X,
+        }, {
+            ListLayout = Create("UIListLayout", {
+                FillDirection = Enum.FillDirection.Horizontal,
+                HorizontalAlignment = Enum.HorizontalAlignment.Left,
+                SortOrder = Enum.SortOrder.LayoutOrder,
+                VerticalAlignment = Enum.VerticalAlignment.Center,
+                Padding = UDim.new(0, 10),
+            }),
+            Bundles = Create("Frame", {
+                Size = UDim2.fromScale(0.4, 1),
+                LayoutOrder = 1,
+            }),
+            Powers = Create("Frame", {
+                Size = UDim2.fromScale(0.3, 1),
+                LayoutOrder = 2,
+            }),
+            Currency = Create("Frame", {
+                Size = UDim2.fromScale(1, 1),
+                LayoutOrder = 3,
+            }),
+            Passes = Create("Frame", {
+                Size = UDim2.fromScale(0.4, 1),
+                LayoutOrder = 4,
+            }),
+        }),
         Gradient = Create("UIGradient", {
             Color = ColorSequence.new({
             ColorSequenceKeypoint.new(0, Color3.fromRGB(207, 251, 255)),
@@ -82,7 +114,7 @@ function Component:render(props)
                 VerticalAlignment = Enum.VerticalAlignment.Center,
             }),
             Bundles = Create(NavBarButton, {
-                Text = "BUNDLES"
+                Text = "BUNDLES",
             }),
             Powers = Create(NavBarButton, {
                 Text = "POWERS",
