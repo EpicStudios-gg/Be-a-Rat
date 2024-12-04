@@ -14,7 +14,7 @@ local dataTemplate = {
 		Streak = 0,
 	},
     Skins = {
-
+		
     },
     DeveloperProducts = {},
 }
