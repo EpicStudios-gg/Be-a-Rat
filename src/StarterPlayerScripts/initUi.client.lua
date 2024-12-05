@@ -78,6 +78,17 @@ local ShopUi = Create("ScreenGui", {
     })
 })
 
+local testDeathScreen = Create("ScreenGui", {
+    ResetOnSpawn = true,
+    IgnoreGuiInset = false,
+    Name = "DEATH",
+    ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+}, {
+    DeathScreen = Create(require(UI.DeathScreen))
+})
+
+
 Roact.mount(HudUi, PlayerGui)
 Roact.mount(SidebarUi, PlayerGui)
 Roact.mount(ShopUi, PlayerGui)
+Roact.mount(testDeathScreen, PlayerGui)

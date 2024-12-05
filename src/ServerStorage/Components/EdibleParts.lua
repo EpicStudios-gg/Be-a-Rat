@@ -26,7 +26,10 @@ end
 function EdiblePart:Start()
     local newFood = SelectRandomFood()
     newFood.Parent = workspace.Edibles
-    newFood:PivotTo(self.Instance:GetPivot())
+
+    local Size = if newFood:IsA("BasePart") then newFood.Size.Y else newFood:GetExtentsSize().Y
+
+    newFood:PivotTo(CFrame.new(self.Instance:GetPivot().Position + Vector3.new(0, Size/3, 0)))
 
     newFood.Destroying:Once(function()
         task.wait(10)

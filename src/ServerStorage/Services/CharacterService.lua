@@ -28,36 +28,6 @@ local function isTouchValid(Character, PartPos, Sizing_)
     end
 end
 
-local function isValid(Character, Part, Sizing_)
-    local CharacterSize = Character:GetExtentsSize()*Sizing(Sizing_)
-    local CharacterPivotPoint = Character:GetPivot() + Vector3.new(0, Character.Humanoid.HipHeight*Sizing(Sizing_), 0)
-
-    local OverlapParams = OverlapParams.new()
-    OverlapParams.FilterDescendantsInstances = {Part}
-    OverlapParams.FilterType = Enum.RaycastFilterType.Include
-    OverlapParams.MaxParts = 1
-
-    local PartTest = Instance.new("Part")
-    PartTest.Anchored = true
-    PartTest.Parent = workspace
-    PartTest.CanCollide = false
-    PartTest.Size = CharacterSize*2
-    PartTest.CFrame = CharacterPivotPoint
-
-    local Result = workspace:GetPartBoundsInBox(CharacterPivotPoint, CharacterSize*1.5, OverlapParams)
-
-    if #Result > 0 then
-        return true
-    else
-        return false
-    end
-end
-
-local function newIsValid(Player: Player, Food: Instance)
-    local Part = workspace.FollowerParts:FindFirstChild(Player.Name)
-    local TouchingParts = Part:GetTouchingParts()
-end
-
 local CharacterService = Knit.CreateService{
     Name = "CharacterService",
     Client = {
@@ -67,6 +37,8 @@ local CharacterService = Knit.CreateService{
         Sizes = Knit.CreateProperty({
 
         }),
+        MostRecentKiller = Knit.CreateProperty(),
+        MostRecentSize = Knit.CreateProperty(0),
     },
     Sizes = {},
     RatSquareFunctions = {},
@@ -95,6 +67,7 @@ function CharacterService:LoadRat(Player: Player)
         self.Client.ResetCamera:Fire(Player, newRat)
         
         Player.Character.Humanoid.Died:Once(function()
+            self.Client.MostRecentSize:SetFor(Player, self.Sizes[Player.Name])
             self.Sizes[Player.Name] = nil
             self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
         end)

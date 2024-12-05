@@ -21,10 +21,40 @@ function Edible:Construct()
     self.HumanoidRootPart = self.Instance:WaitForChild("HumanoidRootPart")
 
     self.Eaten = false
+    self.Size = 1
 end
 
 function Edible:Start()
+    local Char = Players.LocalPlayer.Character or Players.LocalPlayer.CharacterAdded:Wait()
+    if self.Instance == Players.LocalPlayer.Character then return end
+    self.ui = Create(SizeTxt, {
+        Size = self.Size,
+        Adornee = self.Instance.Cylinder,
+        PlayerSize = 1,
+    })
 
+    self.mounted = Roact.mount(self.ui, Players.LocalPlayer:WaitForChild("PlayerGui"))
+    
+    self._trove:Add(CharacterService.Size:Observe(function(Size)
+        Roact.update(self.mounted, Create(SizeTxt, {
+            Size = self.Size,
+            Adornee = self.Instance.Cylinder,
+            PlayerSize = Size
+        }))
+    end))
+
+    self._trove:Add(function()
+        Roact.unmount(self.mounted)
+    end)
+end
+
+function Edible:UpdateSize(newSize: number)
+    self.Size = newSize
+    Roact.update(self.mounted, Create(SizeTxt, {
+        Size = self.Size,
+        Adornee = self.Instance.Cylinder,
+        PlayerSize = newSize
+    }))
 end
 
 function Edible:Stop()

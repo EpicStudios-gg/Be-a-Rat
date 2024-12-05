@@ -3,6 +3,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Roact = require(Packages.roact)
 
+local Abbrieviate = require(ReplicatedStorage.Shared.Abbrieviate)
+
 local Create = Roact.createElement
 
 local function Component(props)
@@ -15,12 +17,14 @@ local function Component(props)
         Size = UDim2.fromScale(5, 5),
         Adornee = Adornee,
         ResetOnSpawn = false,
-        StudsOffset = Vector3.new(0, 4, 0)
+        StudsOffset = Vector3.new(0, 0, 0),
+        AlwaysOnTop = true,
+        MaxDistance = 500,
     }, {
         Text = Create('TextLabel', {
             Size = UDim2.fromScale(1, 1),
             TextScaled = true,
-            Text = Size,
+            Text = Abbrieviate(Size),
             BackgroundTransparency = 1,
             FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
             TextColor3 = if PlayerSize >= Size then Color3.fromRGB(0, 255, 0) else Color3.fromRGB(255, 0, 0)

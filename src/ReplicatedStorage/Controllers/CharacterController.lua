@@ -19,6 +19,7 @@ local CharacterController = Knit.CreateController{
 
 function CharacterController:KnitStart()
     CharacterService = Knit.GetService("CharacterService")
+    EdibleRat = require(ReplicatedStorage.Client.Components.EdibleRat)
     Sounds.LobbyMusic:Play()
     Sounds.MatchMusic:Play()
 
@@ -42,7 +43,7 @@ function CharacterController:KnitStart()
         end)
         self.IsRat = true
         TweenService:Create(Sounds.LobbyMusic, TweenInfo.new(0.25), {Volume = 0}):Play()
-        TweenService:Create(Sounds.MatchMusic, TweenInfo.new(0.25), {Volume = 0.5}):Play()
+        TweenService:Create(Sounds.MatchMusic, TweenInfo.new(0.25), {Volume = 0.3}):Play()
     end)
 
     CharacterService.ResetUI:Connect(function()
@@ -53,7 +54,7 @@ function CharacterController:KnitStart()
             PlayButton = true,
         }
         self.IsRat = false
-        TweenService:Create(Sounds.LobbyMusic, TweenInfo.new(0.25), {Volume = 0.5}):Play()
+        TweenService:Create(Sounds.LobbyMusic, TweenInfo.new(0.25), {Volume = 0.3}):Play()
         TweenService:Create(Sounds.MatchMusic, TweenInfo.new(0.25), {Volume = 0}):Play()
     end)
 
@@ -65,7 +66,9 @@ function CharacterController:KnitStart()
                     if Player == Players.LocalPlayer then
                         Char:ScaleTo(Sizing(PlayerSizes[Player.Name]))
                     else
+                        local Comp = EdibleRat:FromInstance(Char)
                         Scale(Char.Cylinder, Sizing(PlayerSizes[Player.Name]))
+                        Comp:UpdateSize(PlayerSizes[Player.Name])
                     end
                 --[[else
                     Char:ScaleTo(1)]]
