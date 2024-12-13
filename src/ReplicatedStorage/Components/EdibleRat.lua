@@ -27,6 +27,7 @@ end
 function Edible:Start()
     local Char = Players.LocalPlayer.Character or Players.LocalPlayer.CharacterAdded:Wait()
     if self.Instance == Players.LocalPlayer.Character then return end
+    if self.Instance.Name == Players.LocalPlayer.Name then return end
     self.ui = Create(SizeTxt, {
         Size = self.Size,
         Adornee = self.Instance.Cylinder,
@@ -46,14 +47,28 @@ function Edible:Start()
     self._trove:Add(function()
         Roact.unmount(self.mounted)
     end)
+
+    self._trove:Connect(self.Instance.Cylinder.Touched, function(BodyPart: BasePart)
+        if not BodyPart:IsDescendantOf(Players.LocalPlayer.Character) then return end
+        if self.Eaten then return end
+        self.Eaten = true
+        CharacterService:EatRat(self.Instance):andThen(function(Result)
+            if Result then
+                self.Eaten = true
+                SoundService.EatSound:Play()
+            else
+                self.Eaten = false
+            end
+        end)
+    end)
 end
 
-function Edible:UpdateSize(newSize: number)
+function Edible:UpdateSize(newSize: number, mySize: number)
     self.Size = newSize
     Roact.update(self.mounted, Create(SizeTxt, {
-        Size = self.Size,
+        Size = newSize,
         Adornee = self.Instance.Cylinder,
-        PlayerSize = newSize
+        PlayerSize = mySize
     }))
 end
 

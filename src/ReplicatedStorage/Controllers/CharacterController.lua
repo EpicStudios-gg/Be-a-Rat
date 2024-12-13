@@ -3,6 +3,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
+local Roact = require(Packages.roact)
+local RoactRodux = require(Packages["roact-rodux"])
 
 local Sizing = require(ReplicatedStorage.Shared.Sizing)
 local Scale = require(ReplicatedStorage.Shared.Resize)
@@ -11,6 +13,14 @@ local Rodux = ReplicatedStorage.Client.Rodux
 local Sounds = require(ReplicatedStorage.Shared.Sounds)
 
 local HUD = require(Rodux.HUD)
+local UI = ReplicatedStorage.Client.UI
+
+--> Roact Methods
+local Create = Roact.createElement
+local Ref = Roact.createRef
+local Binding = Roact.createBinding
+local Fragment = Roact.createFragment
+local Context = Roact.createContext
 
 local CharacterController = Knit.CreateController{
     Name = "CharacterController",
@@ -68,13 +78,38 @@ function CharacterController:KnitStart()
                     else
                         local Comp = EdibleRat:FromInstance(Char)
                         Scale(Char.Cylinder, Sizing(PlayerSizes[Player.Name]))
-                        Comp:UpdateSize(PlayerSizes[Player.Name])
+                        Comp:UpdateSize(PlayerSizes[Player.Name], PlayerSizes[Players.LocalPlayer.Name])
                     end
                 --[[else
                     Char:ScaleTo(1)]]
                 end
             end)
         end
+    end)
+
+    CharacterService.DeathScreen:Connect(function()
+        local Sizes = CharacterService.Sizes:Get()
+        local MostRecentKiller = CharacterService.MostRecentKiller:Get()
+        local MostRecentSize = CharacterService.MostRecentSize:Get()
+
+        local DeathScreen = Create("ScreenGui", {
+            ResetOnSpawn = true,
+            IgnoreGuiInset = false,
+            Name = "DEATH",
+            ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+        }, {
+            DeathScreen = Create(require(UI.DeathScreen), {
+                YourSize = MostRecentSize,
+                TheirSize = Sizes[MostRecentKiller.Name],
+                MostRecentKiller = MostRecentKiller,
+            })
+        })
+
+        local mounted = Roact.mount(DeathScreen, Players.LocalPlayer.PlayerGui)
+
+        task.delay(7, function()
+            Roact.unmount(mounted)
+        end)
     end)
 end
 

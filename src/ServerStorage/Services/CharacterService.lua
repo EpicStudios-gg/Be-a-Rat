@@ -39,6 +39,7 @@ local CharacterService = Knit.CreateService{
         }),
         MostRecentKiller = Knit.CreateProperty(),
         MostRecentSize = Knit.CreateProperty(0),
+        DeathScreen = Knit.CreateSignal(),
     },
     Sizes = {},
     RatSquareFunctions = {},
@@ -52,6 +53,7 @@ function CharacterService:LoadRat(Player: Player)
     return Promise.new(function(Resolve, Reject)
         local newRat: Model = Rat:Clone()
         local OldChar = Player.Character
+        newRat.Name = Player.Name
         newRat.Parent = workspace
     
         --> Remove character
@@ -70,6 +72,8 @@ function CharacterService:LoadRat(Player: Player)
             self.Client.MostRecentSize:SetFor(Player, self.Sizes[Player.Name])
             self.Sizes[Player.Name] = nil
             self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
+            self.Client.Size:SetFor(Player, 1)
+            Player.leaderstats.Size.Value = 1
         end)
 
     
@@ -84,6 +88,7 @@ function CharacterService.Client:EatFood(Player: Player, Food: Instance)
     local Character = Player.Character
     local FoodPos = Food:GetPivot().Position
     if Food:GetAttribute("Size") > self.Size:GetFor(Player) then return false end
+    if Food:GetAttribute("Eaten") then return false end
     if isTouchValid(Character, FoodPos, self.Server.Sizes[Player.Name]) then 
 
         --> This will NOT happen eventually.
@@ -94,8 +99,38 @@ function CharacterService.Client:EatFood(Player: Player, Food: Instance)
         Player.leaderstats.Size.Value = Food:GetAttribute("Size")  + FoodEaten
         self.Server.Sizes[Player.Name] = newSize
         self.Sizes:Set(TblUtil.Copy(self.Server.Sizes, true))
-
+        Food:SetAttribute("Eaten", true)
         Food:Destroy()
+
+        return true
+    else
+        warn("Rat is nowhere near")
+        return false
+    end
+end
+
+function CharacterService.Client:EatRat(Player: Player, Rat: Model)
+    local Character = Player.Character
+    local FoodPos = Rat:GetPivot().Position
+    local Enemy = Players:GetPlayerFromCharacter(Rat)
+    local Size = self.Size:GetFor(Enemy)
+    if Size > self.Size:GetFor(Player) then return false end
+    if Rat.Humanoid.Health == 0 then return false end
+    if isTouchValid(Character, FoodPos, self.Server.Sizes[Player.Name]) then 
+
+        --> This will NOT happen eventually.
+        local FoodAmount = Size
+        local FoodEaten = self.Size:GetFor(Player)
+        local newSize = FoodEaten + FoodAmount
+        self.Size:SetFor(Player, Size + FoodEaten)
+        Player.leaderstats.Size.Value = Size  + FoodEaten
+        self.Server.Sizes[Player.Name] = newSize
+        self.Sizes:Set(TblUtil.Copy(self.Server.Sizes, true))
+
+        Rat.Humanoid:TakeDamage(100)
+        self.MostRecentSize:SetFor(Enemy, Size)
+        self.MostRecentKiller:SetFor(Enemy, Player)
+        self.DeathScreen:Fire(Enemy)
 
         return true
     else

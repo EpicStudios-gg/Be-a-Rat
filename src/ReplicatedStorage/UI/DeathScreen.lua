@@ -1,3 +1,4 @@
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
@@ -25,9 +26,12 @@ function Component:init(props)
   self:setState({
     SecondsLeft = 7,
   })
+  self.Controls = require(Players.LocalPlayer.PlayerScripts.PlayerModule):GetControls()
+
 end
 
 function Component:didMount()
+  self.Controls:Disable()
   task.delay(0.1, function()
     for i = 7, 0, -0.1 do
       self:setState({
@@ -39,7 +43,7 @@ function Component:didMount()
 end
 
 function Component:willUnmount()
-
+  self.Controls:Enable()
 end
 
 function Component:willUpdate(nextProps, nextState)

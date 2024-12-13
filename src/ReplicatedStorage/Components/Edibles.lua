@@ -59,10 +59,13 @@ function Edible:Start()
     self._trove:Connect(self.Part.Touched, function(BodyPart: BasePart)
         if not BodyPart:IsDescendantOf(Players.LocalPlayer.Character) then return end
         if self.Eaten then return end
+        local Location = self.Instance:GetPivot()
         CharacterService:EatFood(self.Instance):andThen(function(Result)
             if Result then
                 self.Eaten = true
                 SoundService.EatSound:Play()
+                workspace.Terrain.Attachment.CFrame = Location
+                workspace.Terrain.Attachment.ParticleEmitter:Emit(10)
             end
         end)
     end)
