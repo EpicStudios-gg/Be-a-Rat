@@ -28,7 +28,9 @@ local Products = {
 
 		CharacterService:ForceKill(Player):andThen(function(Msg)
 			warn(Msg)
-		end):catch(print)
+		end):catch(function()
+			
+		end)
 	end,
 	[2669019130] = function() -- Respawn -- respawns with the same size.
 
