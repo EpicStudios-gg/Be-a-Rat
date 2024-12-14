@@ -20,7 +20,34 @@ local dataTemplate = {
 }
 
 local Products = {
+	[2669019320] = function() -- Revenge & Steal -- Revenges and takes their size.
 
+	end,
+	[2669019223] = function(Profile: {}, Player: Player) -- Revenge -- kills the person who killed you.
+		CharacterService = knit.GetService("CharacterService")
+
+		CharacterService:ForceKill(Player):andThen(function(Msg)
+			warn(Msg)
+		end):catch(print)
+	end,
+	[2669019130] = function() -- Respawn -- respawns with the same size.
+
+	end,
+	[2669019055] = function() -- Respawn x2 -- respawns with DOUBLE SIZE.
+
+	end,
+	[2655042290] = function() -- MEGA PACK
+
+	end,
+	[2655042227] = function() -- STARTER PACK
+
+	end,
+	[2655042481] = function() -- 1x POISON NUKE
+
+	end,
+	[2655042631] = function() -- 3x POISON NUKE
+
+	end,
 }
 local PurchaseIdLog = 50 -- Maximum number of purchase IDs to store
 
@@ -122,7 +149,7 @@ local function GrantProduct(Player: Player, ProductId: number)
 	local profile = Profiles[Player]
 	local product_function = Products[ProductId]
 	if product_function then
-		product_function(profile)
+		product_function(profile, Player)
 	else
 		warn("Product number "..ProductId.." does not have an attached function.")
 	end

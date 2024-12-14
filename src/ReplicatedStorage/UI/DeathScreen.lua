@@ -1,3 +1,4 @@
+local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
@@ -39,6 +40,7 @@ function Component:didMount()
       })
       task.wait(0.1)
     end
+    self.props.Unmount()
   end)
 end
 
@@ -572,6 +574,9 @@ function Component:render()
           BorderSizePixel = 0,
           Size = UDim2.fromScale(1, 1),
           ZIndex = 3,
+          [Roact.Event.Activated] = function()
+            MarketplaceService:PromptProductPurchase(Players.LocalPlayer, 2669019223)
+          end,
         }),
       }),
     }),

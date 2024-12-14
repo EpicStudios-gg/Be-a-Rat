@@ -91,6 +91,7 @@ function CharacterController:KnitStart()
         local Sizes = CharacterService.Sizes:Get()
         local MostRecentKiller = CharacterService.MostRecentKiller:Get()
         local MostRecentSize = CharacterService.MostRecentSize:Get()
+        local mounted
 
         local DeathScreen = Create("ScreenGui", {
             ResetOnSpawn = true,
@@ -102,14 +103,13 @@ function CharacterController:KnitStart()
                 YourSize = MostRecentSize,
                 TheirSize = Sizes[MostRecentKiller.Name],
                 MostRecentKiller = MostRecentKiller,
+                Unmount = function()
+                    Roact.unmount(mounted)
+                end,
             })
         })
 
-        local mounted = Roact.mount(DeathScreen, Players.LocalPlayer.PlayerGui)
-
-        task.delay(7, function()
-            Roact.unmount(mounted)
-        end)
+        mounted = Roact.mount(DeathScreen, Players.LocalPlayer.PlayerGui)
     end)
 end
 

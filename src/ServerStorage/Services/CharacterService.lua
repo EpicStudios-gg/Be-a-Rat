@@ -49,6 +49,29 @@ function CharacterService:KnitStart()
 
 end
 
+function CharacterService:ForceKill(Player: Player)
+    return Promise.new(function(Resolve, Reject)
+        local MostRecentKiller = self.Client.MostRecentKiller:GetFor(Player)
+        local Size = self.Client.Size:GetFor(MostRecentKiller)
+        if not MostRecentKiller then 
+            return Reject('No recent killer')
+        end
+
+        local Rat = MostRecentKiller.Character
+        if not Rat:FindFirstChild("Cylinder") then
+            return Reject('Not alive')
+        end
+
+        Rat.Humanoid:TakeDamage(100)
+    
+    
+        self.Client.MostRecentSize:SetFor(MostRecentKiller, Size)
+        self.Client.MostRecentKiller:SetFor(MostRecentKiller, Player)
+        self.Client.DeathScreen:Fire(MostRecentKiller)
+        Resolve('Active')
+    end)
+end
+
 function CharacterService:LoadRat(Player: Player)
     return Promise.new(function(Resolve, Reject)
         local newRat: Model = Rat:Clone()
