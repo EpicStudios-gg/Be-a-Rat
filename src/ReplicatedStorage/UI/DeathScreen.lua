@@ -376,6 +376,10 @@ function Component:render()
           BorderSizePixel = 0,
           Size = UDim2.fromScale(1, 1),
           ZIndex = 3,
+          [Roact.Event.Activated] = function()
+            MarketplaceService:PromptProductPurchase(Players.LocalPlayer, 2669019320)
+          end,
+
         }),
       }),
   

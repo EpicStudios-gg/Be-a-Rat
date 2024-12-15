@@ -72,6 +72,44 @@ function CharacterService:ForceKill(Player: Player)
     end)
 end
 
+function CharacterService:RevengeAndSteal(Player: Player)
+    return Promise.new(function(Resolve, Reject)
+        local MostRecentKiller = self.Client.MostRecentKiller:GetFor(Player)
+        local Size = self.Client.Size:GetFor(MostRecentKiller)
+        if not MostRecentKiller then 
+            return Reject('No recent killer')
+        end
+
+        local Rat = MostRecentKiller.Character
+        if not Rat:FindFirstChild("Cylinder") then
+            return Reject('Not alive')
+        end
+
+        Rat.Humanoid:TakeDamage(100)
+    
+    
+        self.Client.MostRecentSize:SetFor(MostRecentKiller, Size)
+        self.Client.MostRecentKiller:SetFor(MostRecentKiller, Player)
+        self.Client.DeathScreen:Fire(MostRecentKiller)
+
+        --> Set size of player.
+        self.Client.Size:SetFor(Player, Size)
+        Player.leaderstats.Size.Value = Size
+        self.Server.Sizes[Player.Name] = Size
+        self.Client.Sizes:Set(TblUtil.Copy(self.Server.Sizes, true))
+
+        task.spawn(function()
+            local Char = Player.Character or Player.CharacterAdded:Wait()
+            if Char:FindFirstChild("Cylinder") then
+                Char = Player.CharacterAdded:Wait()
+            end
+            self:LoadRat(Player):catch(warn)
+        end)
+
+        Resolve('Active')
+    end)
+end
+
 function CharacterService:LoadRat(Player: Player)
     return Promise.new(function(Resolve, Reject)
         local newRat: Model = Rat:Clone()
@@ -87,16 +125,22 @@ function CharacterService:LoadRat(Player: Player)
         newRat:PivotTo(Location)
     
         OldChar:Destroy()
-        self.Sizes[Player.Name] = 1
+        --self.Sizes[Player.Name] = 1
+        --self.Client.Sizes:Set(TblUtil.Copy(self.Server.Sizes, true))
+        if not self.Sizes[Player.Name] then
+            self.Sizes[Player.Name] = 1
+        end
+
     
         self.Client.ResetCamera:Fire(Player, newRat)
         
         Player.Character.Humanoid.Died:Once(function()
             self.Client.MostRecentSize:SetFor(Player, self.Sizes[Player.Name])
-            self.Sizes[Player.Name] = nil
             self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
             self.Client.Size:SetFor(Player, 1)
             Player.leaderstats.Size.Value = 1
+            self.Sizes[Player.Name] = 1
+            self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
         end)
 
     

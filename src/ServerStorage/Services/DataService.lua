@@ -20,8 +20,14 @@ local dataTemplate = {
 }
 
 local Products = {
-	[2669019320] = function() -- Revenge & Steal -- Revenges and takes their size.
+	[2669019320] = function(Profile, Player: Player) -- Revenge & Steal -- Revenges and takes their size.
+		CharacterService = knit.GetService("CharacterService")
 
+		CharacterService:RevengeAndSteal(Player):andThen(function(Msg)
+		
+		end):catch(warn)--[[function()
+			--> Add something here to save in units.
+		end)]]
 	end,
 	[2669019223] = function(Profile: {}, Player: Player) -- Revenge -- kills the person who killed you.
 		CharacterService = knit.GetService("CharacterService")
@@ -29,7 +35,7 @@ local Products = {
 		CharacterService:ForceKill(Player):andThen(function(Msg)
 			warn(Msg)
 		end):catch(function()
-			
+			--> Add something here to save in units.
 		end)
 	end,
 	[2669019130] = function() -- Respawn -- respawns with the same size.

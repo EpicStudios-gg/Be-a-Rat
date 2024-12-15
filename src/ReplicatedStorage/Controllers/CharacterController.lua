@@ -77,8 +77,11 @@ function CharacterController:KnitStart()
                         Char:ScaleTo(Sizing(PlayerSizes[Player.Name]))
                     else
                         local Comp = EdibleRat:FromInstance(Char)
-                        Scale(Char.Cylinder, Sizing(PlayerSizes[Player.Name]))
-                        Comp:UpdateSize(PlayerSizes[Player.Name], PlayerSizes[Players.LocalPlayer.Name])
+                        local Cylinder = Char:FindFirstChild("Cylinder")
+                        if Cylinder then 
+                            Scale(Char.Cylinder, Sizing(PlayerSizes[Player.Name]))
+                            Comp:UpdateSize(PlayerSizes[Player.Name], PlayerSizes[Players.LocalPlayer.Name])
+                        end
                     end
                 --[[else
                     Char:ScaleTo(1)]]
