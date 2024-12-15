@@ -40,6 +40,7 @@ local CharacterService = Knit.CreateService{
         MostRecentKiller = Knit.CreateProperty(),
         MostRecentSize = Knit.CreateProperty(0),
         DeathScreen = Knit.CreateSignal(),
+        CloseButtons = Knit.CreateSignal(),
     },
     Sizes = {},
     RatSquareFunctions = {},
@@ -95,18 +96,42 @@ function CharacterService:RevengeAndSteal(Player: Player)
         --> Set size of player.
         self.Client.Size:SetFor(Player, Size)
         Player.leaderstats.Size.Value = Size
-        self.Server.Sizes[Player.Name] = Size
-        self.Client.Sizes:Set(TblUtil.Copy(self.Server.Sizes, true))
+        self.Sizes[Player.Name] = Size
+        self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
 
         task.spawn(function()
             local Char = Player.Character or Player.CharacterAdded:Wait()
             if Char:FindFirstChild("Cylinder") then
                 Char = Player.CharacterAdded:Wait()
             end
-            self:LoadRat(Player):catch(warn)
+            self:LoadRat(Player):andThen(function()
+                self.Client.CloseButtons:Fire(Player)
+            end):catch(warn)
         end)
 
         Resolve('Active')
+    end)
+end
+
+function CharacterService:Respawn(Player: Player, Factor: number)
+    return Promise.new(function(Resolve, Reject)
+        local MostRecentSize = self.Client.MostRecentSize:GetFor(Player)
+        local newSize = MostRecentSize * Factor
+        self.Client.Size:SetFor(Player, newSize)
+        Player.leaderstats.Size.Value = newSize
+        self.Sizes[Player.Name] = newSize
+        self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
+    
+        task.spawn(function()
+            local Char = Player.Character or Player.CharacterAdded:Wait()
+            if Char:FindFirstChild("Cylinder") then
+                Char = Player.CharacterAdded:Wait()
+            end
+            self:LoadRat(Player):andThen(function()
+                self.Client.CloseButtons:Fire(Player)
+            end):catch(warn)
+        end)
+        Resolve()
     end)
 end
 
@@ -135,7 +160,6 @@ function CharacterService:LoadRat(Player: Player)
         self.Client.ResetCamera:Fire(Player, newRat)
         
         Player.Character.Humanoid.Died:Once(function()
-            self.Client.MostRecentSize:SetFor(Player, self.Sizes[Player.Name])
             self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
             self.Client.Size:SetFor(Player, 1)
             Player.leaderstats.Size.Value = 1
@@ -144,8 +168,11 @@ function CharacterService:LoadRat(Player: Player)
         end)
 
     
-        Player.CharacterAdded:Once(function()
-            self.Client.ResetUI:Fire(Player)
+        Player.CharacterAdded:Once(function(Char: Model)
+            local UpperTorso = Char:WaitForChild("UpperTorso", 3)
+            if UpperTorso then
+                self.Client.ResetUI:Fire(Player)
+            end
         end)
         Resolve(true)
     end)

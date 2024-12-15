@@ -34,6 +34,15 @@ function ZoneController:KnitStart()
             end
         end)
     end)
+
+    CharacterService.CloseButtons:Connect(function()
+        HUD:dispatch{
+            type = "Update",
+            Sidebar = false,
+            PlayButton = false,
+            BottomBar = true
+        }
+    end)
 end
 
 return ZoneController

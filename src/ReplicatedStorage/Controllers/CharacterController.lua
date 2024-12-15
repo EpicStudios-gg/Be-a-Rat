@@ -95,9 +95,10 @@ function CharacterController:KnitStart()
         local MostRecentKiller = CharacterService.MostRecentKiller:Get()
         local MostRecentSize = CharacterService.MostRecentSize:Get()
         local mounted
+        local connection
 
         local DeathScreen = Create("ScreenGui", {
-            ResetOnSpawn = true,
+            ResetOnSpawn = false,
             IgnoreGuiInset = false,
             Name = "DEATH",
             ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
@@ -111,7 +112,10 @@ function CharacterController:KnitStart()
                 end,
             })
         })
-
+        connection = CharacterService.ResetCamera:Connect(function()
+            Roact.unmount(mounted)
+            connection:Disconnect()
+        end)
         mounted = Roact.mount(DeathScreen, Players.LocalPlayer.PlayerGui)
     end)
 end

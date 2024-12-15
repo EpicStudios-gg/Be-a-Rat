@@ -38,11 +38,23 @@ local Products = {
 			--> Add something here to save in units.
 		end)
 	end,
-	[2669019130] = function() -- Respawn -- respawns with the same size.
+	[2669019130] = function(Profile, Player: Player) -- Respawn -- respawns with the same size.
+		CharacterService = knit.GetService("CharacterService")
 
+		CharacterService:Respawn(Player, 1):andThen(function(Msg)
+			warn(Msg)
+		end):catch(warn)--[[function()
+			--> Add something here to save in units.
+		end)]]
 	end,
-	[2669019055] = function() -- Respawn x2 -- respawns with DOUBLE SIZE.
+	[2669019055] = function(Profile, Player) -- Respawn x2 -- respawns with DOUBLE SIZE.
+		CharacterService = knit.GetService("CharacterService")
 
+		CharacterService:Respawn(Player, 2):andThen(function(Msg)
+			warn(Msg)
+		end):catch(warn)--[[function()
+			--> Add something here to save in units.
+		end)]]
 	end,
 	[2655042290] = function() -- MEGA PACK
 
