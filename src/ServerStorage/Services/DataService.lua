@@ -12,6 +12,7 @@ local dataTemplate = {
 	Nukes = 0,
 	DoubleSizes = 0,
 	Shields = 0,
+	EquippedRat = "Basic",
 	DailyRewards = {
 		LastLoginDay = 0,
 		Streak = 0,

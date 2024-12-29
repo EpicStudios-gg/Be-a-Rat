@@ -18,7 +18,11 @@ function DataController:KnitStart()
             Shields = Profile.Shields,
             DoubleSizes = Profile.DoubleSizes,
         }
-
+        HUDRodux:dispatch{
+            type = 'Currency',
+            Cash = Profile.Cash,
+            Gems = Profile.Gems,
+        }
         
     end)
 

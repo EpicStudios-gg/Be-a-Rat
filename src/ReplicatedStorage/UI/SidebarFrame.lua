@@ -45,8 +45,8 @@ local function SidebarFrame(props)
                 ColorSequenceKeypoint.new(0, Color3.fromRGB(0, 187, 255)),
                 ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 255, 255))
             }),
-            Currency = "0",
-            Image = "",
+            Currency = props.Gems,
+            Image = "rbxassetid://122277774979051",
             LayoutOrder = 1,
         }),
         CashCurrency = Create(CurrencySidebar, {
@@ -54,8 +54,8 @@ local function SidebarFrame(props)
                 ColorSequenceKeypoint.new(0, Color3.fromRGB(26, 255, 0)),
                 ColorSequenceKeypoint.new(1, Color3.fromRGB(154, 255, 123))
             }),
-            Currency = "0",
-            Image = "",
+            Currency = props.Cash,
+            Image = "rbxassetid://103682553516230",
             LayoutOrder = 2,
         }),
 
@@ -107,7 +107,9 @@ SidebarFrame = RoactRodux.connect(
         return {
             PlayButton = state.PlayButton,
             BottomBar = state.BottomBar,
-            Sidebar = state.Sidebar
+            Sidebar = state.Sidebar,
+            Gems = state.Gems,
+            Cash = state.Cash,
         }
     end,
     function(dispatch)

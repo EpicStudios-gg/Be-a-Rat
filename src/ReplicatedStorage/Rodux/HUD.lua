@@ -11,6 +11,8 @@ local DefaultState = {
     Nukes = 0,
     Shields = 0,
     DoubleSizes = 0,
+    Cash = 0,
+    Gems = 0,
 }
 
 local function Reducer(State, action)
@@ -25,6 +27,9 @@ local function Reducer(State, action)
         State.Nukes = action.Nukes
         State.Shields = action.Shields
         State.DoubleSizes = action.DoubleSizes
+    elseif action.type == 'Currency' then
+        State.Cash = action.Cash
+        State.Gems = action.Gems
     end
     
     return State

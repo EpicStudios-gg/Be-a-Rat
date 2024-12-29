@@ -58,7 +58,9 @@ local SidebarUi = Create("ScreenGui", {
         SidebarFrame = Create(SidebarFrame, {
             Sidebar = true,
             BottomBar = true,
-            PlayButton = true
+            PlayButton = true,
+            Cash = 0,
+            Gems = 0,
         })
     })
 })

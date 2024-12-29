@@ -1,4 +1,5 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
@@ -26,11 +27,13 @@ Component.defaultProps = {
 }
 
 function Component:init(props)
-
+  self.imageRef = Ref()
 end
 
 function Component:didMount()
-
+  TweenService:Create(self.imageRef:getValue(), TweenInfo.new(1, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, true, 0), {
+    Rotation = 7
+  }):Play()
 end
 
 function Component:willUnmount()
@@ -128,7 +131,9 @@ function Component:render()
       BackgroundTransparency = 1,
       BorderColor3 = Color3.fromRGB(0, 0, 0),
       BorderSizePixel = 0,
+      Rotation = -7,
       Size = UDim2.fromScale(0.2, 1),
+      [Roact.Ref] = self.imageRef
     }),
   })
 end

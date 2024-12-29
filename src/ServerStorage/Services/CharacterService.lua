@@ -1,3 +1,4 @@
+local DataStoreService = game:GetService("DataStoreService")
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -47,7 +48,7 @@ local CharacterService = Knit.CreateService{
 }
 
 function CharacterService:KnitStart()
-
+    DataService = Knit.GetService("DataService")
 end
 
 function CharacterService:ForceKill(Player: Player)
@@ -137,7 +138,9 @@ end
 
 function CharacterService:LoadRat(Player: Player)
     return Promise.new(function(Resolve, Reject)
-        local newRat: Model = Rat:Clone()
+        local EquippedRat = select(2, DataService:GetKey(Player, "EquippedRat"):await())
+        --local newRat: Model = Rat:Clone()
+        local newRat: Model = ReplicatedStorage.Assets.Rats:FindFirstChild(`{EquippedRat}Rat`):Clone()
         local OldChar = Player.Character
         newRat.Name = Player.Name
         newRat.Parent = workspace
