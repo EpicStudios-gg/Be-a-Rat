@@ -1,4 +1,5 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
@@ -29,7 +30,7 @@ Component.defaultProps = {
 }
 
 function Component:init(props)
-
+  self.ButtonRef = Ref()
 end
 
 function Component:didMount()
@@ -53,6 +54,7 @@ function Component:render()
         LayoutOrder = self.props.LayoutOrder,
         Position = UDim2.fromScale(0.5, -0.05),
         Size = self.props.Size,
+        [Roact.Ref] = self.ButtonRef,
         Visible = self.props.Visible,
       }, {
         UICorner = Create("UICorner", {
@@ -116,7 +118,16 @@ function Component:render()
             BackgroundTransparency = 1,
             Text = "",
             ZIndex = 5,
-            [Roact.Event.Activated] = self.props.Callback
+            [Roact.Event.Activated] = self.props.Callback,
+            [Roact.Event.MouseEnter] = function()
+              TweenService:Create(self.ButtonRef:getValue(), TweenInfo.new(0.25), {
+                Size = UDim2.fromScale(self.props.Size.X.Scale*0.8, self.props.Size.Y.Scale*0.8)
+              }):Play()
+            end,
+            [Roact.Event.MouseLeave] = function()
+              TweenService:Create(self.ButtonRef:getValue(), TweenInfo.new(0.25), {
+                Size = self.props.Size}):Play()
+            end,
         })
       })
 end

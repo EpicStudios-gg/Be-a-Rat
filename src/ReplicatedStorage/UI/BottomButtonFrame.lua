@@ -47,6 +47,7 @@ local function BottomBarFrame(props)
               Padding = UDim.new(0.025, 0),
               FillDirection = Enum.FillDirection.Horizontal,
               HorizontalAlignment = Enum.HorizontalAlignment.Center,
+              VerticalAlignment = Enum.VerticalAlignment.Center,
               SortOrder = Enum.SortOrder.LayoutOrder,
             }),
             X2SizeButton = Create(BottomBarButton, {

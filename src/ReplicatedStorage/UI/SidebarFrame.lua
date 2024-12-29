@@ -91,14 +91,14 @@ local function SidebarFrame(props)
             Text = "DAILY REWARDS",
             LayoutOrder = 4,
         }),
-        TIMEDREWARDS = Create(SidebarButton, {
+        --[[TIMEDREWARDS = Create(SidebarButton, {
             ButtonGradient = ColorSequence.new({
                 ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 0, 4)),
                 ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 135, 137))
             }),
             Text = "TIMED REWARDS",
             LayoutOrder = 4,
-        }),
+        }),]]
       })
 end
 
