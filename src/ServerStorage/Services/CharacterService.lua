@@ -158,8 +158,10 @@ function CharacterService:LoadRat(Player: Player)
 
     
         self.Client.ResetCamera:Fire(Player, newRat)
+        Player:SetAttribute("IsRat", true)
         
         Player.Character.Humanoid.Died:Once(function()
+            Player:SetAttribute("IsRat", false)
             self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
             self.Client.Size:SetFor(Player, 1)
             Player.leaderstats.Size.Value = 1

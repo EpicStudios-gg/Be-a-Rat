@@ -9,6 +9,9 @@ local Promise = require(ReplicatedStorage.Packages.promise)
 local dataTemplate = {
     Gems = 0,
     Cash = 0,
+	Nukes = 0,
+	DoubleSizes = 0,
+	Shields = 0,
 	DailyRewards = {
 		LastLoginDay = 0,
 		Streak = 0,
@@ -17,6 +20,22 @@ local dataTemplate = {
 		
     },
     DeveloperProducts = {},
+}
+
+local PurchaseIdLog = 50 -- Maximum number of purchase IDs to store
+
+-- Util files
+
+local GameProfileStore = ProfileService.GetProfileStore("TEST_1", dataTemplate) -- Create a profile store for player data
+
+local Profiles = {} -- Table to store player profiles
+
+-- Create the DataService using Knit
+local DataService = knit.CreateService{
+	Name = "DataService",
+	Client = {
+		Profile = knit.CreateProperty({})
+	}
 }
 
 local Products = {
@@ -56,33 +75,24 @@ local Products = {
 			--> Add something here to save in units.
 		end)]]
 	end,
-	[2655042290] = function() -- MEGA PACK
+	[2655042290] = function(Profile, Player) -- MEGA PACK
 
 	end,
-	[2655042227] = function() -- STARTER PACK
+	[2655042227] = function(Profile, Player) -- STARTER PACK
 
 	end,
-	[2655042481] = function() -- 1x POISON NUKE
-
+	[2655042481] = function(Profile, Player) -- 1x POISON NUKE
+		DataService:SetKey(Player, "Nukes", Profile.Data.Nukes + 1)
 	end,
-	[2655042631] = function() -- 3x POISON NUKE
-
+	[2655042631] = function(Profile, Player) -- 3x POISON NUKE
+		DataService:SetKey(Player, "Nukes", Profile.Data.Nukes + 3)
 	end,
-}
-local PurchaseIdLog = 50 -- Maximum number of purchase IDs to store
-
--- Util files
-
-local GameProfileStore = ProfileService.GetProfileStore("TEST_1", dataTemplate) -- Create a profile store for player data
-
-local Profiles = {} -- Table to store player profiles
-
--- Create the DataService using Knit
-local DataService = knit.CreateService{
-	Name = "DataService",
-	Client = {
-		Profile = knit.CreateProperty({})
-	}
+	[2684646070] = function(Profile, Player) -- 1x Double Sizes
+		DataService:SetKey(Player, "DoubleSizes", Profile.Data.DoubleSizes + 1)
+	end,
+	[2684646589] = function(Profile, Player) -- 1x Shield
+		DataService:SetKey(Player, "Shields", Profile.Data.Shields + 1)
+	end,
 }
 
 local function deepCopy(original)

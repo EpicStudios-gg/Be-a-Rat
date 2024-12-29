@@ -8,6 +8,7 @@ local Rodux = script.Parent.Parent.Rodux
 
 --> Knit Services
 local CharacterService = Knit.GetService("CharacterService")
+local ProductService = Knit.GetService("ProductService")
 
 --> Roact Methods
 local Create = Roact.createElement
@@ -55,7 +56,13 @@ local function BottomBarFrame(props)
                 }),
                 Text = "X2 SIZE",
                 LayoutOrder = 0,
-                Size = UDim2.fromScale(0.33, 1)
+                Size = UDim2.fromScale(0.33, 1),
+                Available = props.DoubleSizes,
+                Callback = function()
+                    ProductService:DoubleSize():andThen(function(Result)
+                        warn(Result)
+                    end)
+                end,
             }),
             NukeButton = Create(BottomBarButton, {
                 ButtonGradient = ColorSequence.new({
@@ -64,7 +71,13 @@ local function BottomBarFrame(props)
                 }),
                 Text = "NUKE",
                 LayoutOrder = 1,
-                Size = UDim2.fromScale(0.33, 1)
+                Size = UDim2.fromScale(0.33, 1),
+                Available = props.Nukes,
+                Callback = function()
+                    ProductService:FireNuke():andThen(function(Result)
+                        warn(Result)
+                    end)
+                end,
             }),
             ShieldButton = Create(BottomBarButton, {
                 ButtonGradient = ColorSequence.new({
@@ -73,7 +86,13 @@ local function BottomBarFrame(props)
                 }),
                 Text = "SHIELD",
                 LayoutOrder = 2,
-                Size = UDim2.fromScale(0.33, 1)
+                Available = props.Shields,
+                Size = UDim2.fromScale(0.33, 1),
+                Callback = function()
+                    ProductService:ActivateShield():andThen(function(Result)
+                        warn(Result)
+                    end)
+                end,
             }),
         }),
         Play = Create(BottomBarButton, {
@@ -112,7 +131,10 @@ BottomBarFrame = RoactRodux.connect(
         return {
             PlayButton = state.PlayButton,
             BottomBar = state.BottomBar,
-            Sidebar = state.Sidebar
+            Sidebar = state.Sidebar,
+            DoubleSizes = state.DoubleSizes,
+            Nukes = state.Nukes,
+            Shields = state.Shields,
         }
     end,
     function(dispatch)

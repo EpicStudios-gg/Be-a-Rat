@@ -88,6 +88,29 @@ function Component:render()
           Rotation = 90,
         }),
 
+        Qty = Create("TextLabel", {
+          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          Text = self.props.Available,
+          TextColor3 = Color3.fromRGB(255, 255, 255),
+          TextScaled = true,
+          TextXAlignment = Enum.TextXAlignment.Left,
+          TextSize = 14,
+          TextWrapped = true,
+          Visible = self.props.Available ~= nil,
+          AnchorPoint = Vector2.new(0, 0),
+          BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+          BackgroundTransparency = 1,
+          BorderColor3 = Color3.fromRGB(0, 0, 0),
+          BorderSizePixel = 0,
+          Position = UDim2.fromScale(0.025, 0.45),
+          Size = UDim2.fromScale(0.2, 0.5),
+        }, {
+          UIStroke1 = Create("UIStroke", {
+            Thickness = 3,
+          }),
+        }),
+
+
         ActivationButton = Create("TextButton", {
             Size = UDim2.fromScale(1, 1),
             BackgroundTransparency = 1,
