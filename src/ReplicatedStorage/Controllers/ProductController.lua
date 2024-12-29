@@ -1,8 +1,14 @@
 local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
+local Roact = require(Packages.roact)
+
+local Create = Roact.createElement
+
+local HatchEgg = require(ReplicatedStorage.Client.UI.HatchEgg)
 
 local LightingSetups = {
     Nuke = {
@@ -45,6 +51,20 @@ function ProductController:SetLighting()
         Saturation = 1,
         TintColor = Color3.fromRGB(0, 170, 0),
     }):Play()
+end
+
+function ProductController:HatchEgg(EggType: string, ItemToHatch: string)
+    local mount
+
+    local Egg = Create(HatchEgg, {
+        Egg = ReplicatedStorage.Assets.Eggs[EggType],
+        HatchedItem = ReplicatedStorage.Assets.Rats[ItemToHatch.."Rat"],
+        Unmount = function()
+            Roact.unmount(mount)
+        end,
+    })
+
+    mount = Roact.mount(Egg, Players.LocalPlayer.PlayerGui)
 end
 
 return ProductController
