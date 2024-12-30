@@ -12,10 +12,11 @@ local abbreviations = { -- our abbreviations
 }
 
 
-local function abbreviateNums(number)
+local function abbreviateNums(number, plus)
 
 	local abbreviatedNum = number -- our number that we want to abbreviate
 	local abbreviationChosen = 0 -- helpful variable
+	local addSign = if not plus then "" else "+"
 
 	for abbreviation, num in pairs(abbreviations) do
 
@@ -24,7 +25,7 @@ local function abbreviateNums(number)
 			local shortNum = number / num
 			local intNum = math.floor(shortNum)
 
-			abbreviatedNum = tostring(intNum) .. abbreviation .. "+"
+			abbreviatedNum = tostring(intNum) .. abbreviation .. addSign
 			abbreviationChosen = num
 		end
 	end

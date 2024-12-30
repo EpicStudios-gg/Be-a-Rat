@@ -26,6 +26,7 @@ local ProductIds = {
 
 function ProductService:KnitStart()
     DataService = Knit.GetService("DataService")
+    CharacterService = Knit.GetService("CharacterService")
 
     Nuke = require(ReplicatedStorage.Shared.Nuke)
 end
@@ -67,12 +68,15 @@ function ProductService.Client:ActivateShield(Player: Player)
     local Shield = select(2, DataService:GetKey(Player, "Shields"):await())
     if Shield > 0 then
         if not Player:GetAttribute("IsRat") then return false end
+        if Player:GetAttribute("Shield") then return false end
         --> Player owns shield currently.
         Shield -= 1
         DataService:SetKey(Player, "Shields", Shield)
 
         --> Here we would activate the shield.
         print("Shield activated")
+        Nuke:Shield(Player)
+        
 
         return true
     else
@@ -93,6 +97,7 @@ function ProductService.Client:DoubleSize(Player: Player)
 
         --> Here we would double the player's size.
         print("Size doubled")
+        CharacterService:DoubleSize(Player)
 
         return true
     else

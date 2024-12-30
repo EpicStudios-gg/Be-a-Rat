@@ -87,7 +87,7 @@ function Component:render()
       Size = UDim2.fromScale(1, 1),
       BackgroundTransparency = 1,
       Text = "",
-      --[Roact.Event.Activated] = self.Callback,
+      [Roact.Event.Activated] = self.props.Callback,
       [Roact.Event.MouseEnter] = function()
         Sounds.Hover:Play()
       end,

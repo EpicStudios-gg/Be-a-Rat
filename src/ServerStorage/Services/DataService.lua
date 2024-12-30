@@ -77,10 +77,18 @@ local Products = {
 		end)]]
 	end,
 	[2655042290] = function(Profile, Player) -- MEGA PACK
-
+		DataService:SetKey(Player, "Nukes", Profile.Data.Nukes + 5)
+		DataService:SetKey(Player, "Shields", Profile.Data.Shields + 10)
+		DataService:SetKey(Player, "Cash", Profile.Data.Cash + 50000)
+		DataService:SetKey(Player, "Gems", Profile.Data.Gems + 500)
+		DataService:SetKey(Player, "DoubleSizes", Profile.Data.DoubleSizes + 5)
 	end,
 	[2655042227] = function(Profile, Player) -- STARTER PACK
-
+		DataService:SetKey(Player, "Nukes", Profile.Data.Nukes + 1)
+		DataService:SetKey(Player, "Shields", Profile.Data.Shields + 3)
+		DataService:SetKey(Player, "Cash", Profile.Data.Cash + 5000)
+		DataService:SetKey(Player, "Gems", Profile.Data.Gems + 100)
+		DataService:SetKey(Player, "DoubleSizes", Profile.Data.DoubleSizes + 1)
 	end,
 	[2655042481] = function(Profile, Player) -- 1x POISON NUKE
 		DataService:SetKey(Player, "Nukes", Profile.Data.Nukes + 1)

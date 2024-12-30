@@ -1,3 +1,4 @@
+local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
@@ -19,9 +20,26 @@ function Nuke:Fire(Player: Player)
     SoundService.explosion:Play()
     for _,Plr in (Players:GetPlayers()) do
         if not Plr:GetAttribute("IsRat") then continue end
+        if Plr:GetAttribute("Shield") then continue end 
         if Plr == Player then continue end
         CharacterService:ForceKill(Plr) 
     end
+end
+
+function Nuke:Shield(Player: Player)
+    local Highlight = Instance.new("Highlight")
+    Highlight.Parent = Player.Character
+    Highlight.Adornee = Player.Character
+    Highlight.FillColor = Color3.fromRGB(0, 150, 255)
+    Highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+    Highlight.OutlineTransparency = 0
+    Highlight.FillTransparency = 0.5
+
+    Player:SetAttribute("Shield", true)
+    task.delay(5, function()
+        Player:SetAttribute("Shield", false)
+        Highlight:Destroy()
+    end)
 end
 
 return Nuke

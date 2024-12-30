@@ -1,4 +1,5 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
@@ -18,6 +19,7 @@ local Context = Roact.createContext
 local CloseButton = require(Components.CloseButton)
 local NavBarButton = require(Components.NavbarButton)
 local FrameTitle = require(Components.FrameTitle)
+local BundleButton = require(Components.BundleButton)
 
 --> RoduxStores
 local ShopRodux = require(Rodux.Shop)
@@ -27,7 +29,11 @@ local Component = Roact.Component:extend("ShopFrame")
 --> Spring Setup
 
 function Component:init(props)
-
+    self.BundleRef = Ref()
+    self.PowersRef = Ref()
+    self.CurrencyRef = Ref()
+    self.PassesRef = Ref()
+    self.PurchaseFrameRef = Ref()
 end
 
 function Component:didMount()
@@ -44,12 +50,14 @@ function Component:render(props)
         Position = UDim2.fromScale(0.5, 0.5),
         AnchorPoint = Vector2.new(0.5, 0.5),
         Visible = self.props.Visible,
-        BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        BackgroundColor3 = Color3.fromRGB(255, 255, 255),
     }, {
         PurchasingFrame = Create("ScrollingFrame", {
             Size = UDim2.fromScale(0.95, 0.75),
             Position = UDim2.fromScale(0.5, 0.2),
+            CanvasSize = UDim2.fromScale(0, 0),
             AnchorPoint = Vector2.new(0.5, 0),
+            [Roact.Ref] = self.PurchaseFrameRef,
             BackgroundTransparency = 1,
             ScrollingDirection = Enum.ScrollingDirection.X,
             AutomaticCanvasSize = Enum.AutomaticSize.X,
@@ -64,18 +72,84 @@ function Component:render(props)
             Bundles = Create("Frame", {
                 Size = UDim2.fromScale(0.4, 1),
                 LayoutOrder = 1,
+                BackgroundTransparency = 1,
+                [Roact.Ref] = self.BundleRef
+            }, {
+                ListLayout = Create("UIListLayout", {
+                    FillDirection = Enum.FillDirection.Vertical,
+                    HorizontalAlignment = Enum.HorizontalAlignment.Center,
+                    VerticalAlignment = Enum.VerticalAlignment.Center,
+                    SortOrder = Enum.SortOrder.LayoutOrder,
+                    Padding = UDim.new(0, 10),
+                }),
+                StarterPack = Create(BundleButton, {
+                    Title = "Starter Pack",
+                    Items = {
+                        Gems = 100,
+                        Cash = 5000,
+                        Nukes = 1,
+                        Shields = 3,
+                        DoubleSizes = 1,
+                    },
+                    Price = 99,
+                    ProductId = 2655042227,
+                    LayoutOrder = 1,
+                }),
+                MegaPack = Create(BundleButton, {
+                    Title = "Mega Pack",
+                    Items = {
+                        Gems = 500,
+                        Cash = 50000,
+                        Nukes = 5,
+                        Shields = 10,
+                        DoubleSizes = 5,
+                    },
+                    Price = 499,
+                    ProductId = 2655042290,
+                    LayoutOrder = 2,
+                })
             }),
             Powers = Create("Frame", {
                 Size = UDim2.fromScale(0.3, 1),
                 LayoutOrder = 2,
+                BackgroundTransparency = 1,
+                [Roact.Ref] = self.PowersRef
+            }, {
+                ListLayout = Create("UIListLayout", {
+                    FillDirection = Enum.FillDirection.Vertical,
+                    HorizontalAlignment = Enum.HorizontalAlignment.Center,
+                    VerticalAlignment = Enum.VerticalAlignment.Center,
+                    SortOrder = Enum.SortOrder.LayoutOrder,
+                    Padding = UDim.new(0, 10),
+                }),
             }),
             Currency = Create("Frame", {
                 Size = UDim2.fromScale(1, 1),
                 LayoutOrder = 3,
+                BackgroundTransparency = 1,
+                [Roact.Ref] = self.CurrencyRef
+            }, {
+                ListLayout = Create("UIListLayout", {
+                    FillDirection = Enum.FillDirection.Vertical,
+                    HorizontalAlignment = Enum.HorizontalAlignment.Center,
+                    VerticalAlignment = Enum.VerticalAlignment.Center,
+                    SortOrder = Enum.SortOrder.LayoutOrder,
+                    Padding = UDim.new(0, 10),
+                }),
             }),
             Passes = Create("Frame", {
                 Size = UDim2.fromScale(0.4, 1),
                 LayoutOrder = 4,
+                BackgroundTransparency = 1,
+                [Roact.Ref] = self.PassesRef
+            }, {
+                ListLayout = Create("UIListLayout", {
+                    FillDirection = Enum.FillDirection.Vertical,
+                    HorizontalAlignment = Enum.HorizontalAlignment.Center,
+                    VerticalAlignment = Enum.VerticalAlignment.Center,
+                    SortOrder = Enum.SortOrder.LayoutOrder,
+                    Padding = UDim.new(0, 10),
+                }),
             }),
         }),
         Gradient = Create("UIGradient", {
@@ -115,15 +189,30 @@ function Component:render(props)
             }),
             Bundles = Create(NavBarButton, {
                 Text = "BUNDLES",
+                Callback = function()
+                    TweenService:Create(self.PurchaseFrameRef:getValue(), TweenInfo.new(0.25), {CanvasPosition = Vector2.new(0, 0)}):Play()
+                end,
             }),
             Powers = Create(NavBarButton, {
                 Text = "POWERS",
+                Callback = function()
+                    local Value = self.BundleRef:getValue().AbsoluteSize.X
+                    TweenService:Create(self.PurchaseFrameRef:getValue(), TweenInfo.new(0.25), {CanvasPosition = Vector2.new(Value, 0)}):Play()
+                end,
             }),
             Currency = Create(NavBarButton, {
                 Text = "CURRENCY",
+                Callback = function()
+                    local Value = self.BundleRef:getValue().AbsoluteSize.X + self.PowersRef:getValue().AbsoluteSize.X
+                    TweenService:Create(self.PurchaseFrameRef:getValue(), TweenInfo.new(0.25), {CanvasPosition = Vector2.new(Value, 0)}):Play()
+                end,
             }),
             Passes = Create(NavBarButton, {
                 Text = "PASSES",
+                Callback = function()
+                    local Value = self.BundleRef:getValue().AbsoluteSize.X + self.PowersRef:getValue().AbsoluteSize.X + self.CurrencyRef:getValue().AbsoluteSize.X
+                    TweenService:Create(self.PurchaseFrameRef:getValue(), TweenInfo.new(0.25), {CanvasPosition = Vector2.new(Value, 0)}):Play()
+                end,
             })
         }),
         Title = Create(FrameTitle, {

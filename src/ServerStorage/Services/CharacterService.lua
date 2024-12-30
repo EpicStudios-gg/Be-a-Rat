@@ -183,6 +183,17 @@ function CharacterService:LoadRat(Player: Player)
     end)
 end
 
+function CharacterService:DoubleSize(Player: Player)
+    local Character = Player.Character
+    
+    local FoodEaten = self.Client.Size:GetFor(Player)
+    local newSize = FoodEaten*2
+    self.Client.Size:SetFor(Player, newSize)
+    Player.leaderstats.Size.Value = newSize
+    self.Sizes[Player.Name] = newSize
+    self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
+end
+
 function CharacterService.Client:EatFood(Player: Player, Food: Instance)
     local Character = Player.Character
     local FoodPos = Food:GetPivot().Position
@@ -190,7 +201,6 @@ function CharacterService.Client:EatFood(Player: Player, Food: Instance)
     if Food:GetAttribute("Eaten") then return false end
     if isTouchValid(Character, FoodPos, self.Server.Sizes[Player.Name]) then 
 
-        --> This will NOT happen eventually.
         local FoodAmount = Food:GetAttribute("Size")
         local FoodEaten = self.Size:GetFor(Player)
         local newSize = FoodEaten + FoodAmount
@@ -213,6 +223,7 @@ function CharacterService.Client:EatRat(Player: Player, Rat: Model)
     local FoodPos = Rat:GetPivot().Position
     local Enemy = Players:GetPlayerFromCharacter(Rat)
     local Size = self.Size:GetFor(Enemy)
+    if Enemy:GetAttribute("Shield") then return false end
     if Size > self.Size:GetFor(Player) then return false end
     if Rat.Humanoid.Health == 0 then return false end
     if isTouchValid(Character, FoodPos, self.Server.Sizes[Player.Name]) then 
