@@ -15,7 +15,7 @@ return {
             },
         },
         Taps_Required = 3,
-        Price = 100,
+        Price = 250,
     },
     Chicken = {
         Weights = {
@@ -33,7 +33,7 @@ return {
             },
         },
         Taps_Required = 5,
-        Price = 100,
+        Price = 1000,
     },
     Epic = {
         Weights = {
@@ -51,7 +51,7 @@ return {
             },
         },
         Taps_Required = 5,
-        Price = 100,
+        Price = 5000,
     },
     Legendary = {
         Weights = {
@@ -69,7 +69,7 @@ return {
             },
         },
         Taps_Required = 6,
-        Price = 100,
+        Price = 150000,
     },
     Trash = {
         Weights = {
@@ -87,6 +87,6 @@ return {
             },
         },
         Taps_Required = 4,
-        Price = 100,
+        Price = 600,
     },
 }
