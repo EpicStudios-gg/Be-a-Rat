@@ -41,7 +41,7 @@ end
 
 function ProductService.Client:FireNuke(Player: Player)
     local Nukes = select(2, DataService:GetKey(Player, "Nukes"):await())
-    if Nukes > 0 then
+    if Nukes > 0 or Player:HasTag("UnlimitedNukes") then
         if not Player:GetAttribute("IsRat") then return false end
         if self.NukeInProgress then return false end
         --> Player owns a nuke

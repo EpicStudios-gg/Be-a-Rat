@@ -20,6 +20,7 @@ local CloseButton = require(Components.CloseButton)
 local NavBarButton = require(Components.NavbarButton)
 local FrameTitle = require(Components.FrameTitle)
 local BundleButton = require(Components.BundleButton)
+local Purchasable = require(Components.Purchasable)
 
 --> RoduxStores
 local ShopRodux = require(Rodux.Shop)
@@ -109,7 +110,7 @@ function Component:render(props)
                     LayoutOrder = 2,
                 })
             }),
-            Powers = Create("Frame", {
+            Nukes_Frame = Create("Frame", {
                 Size = UDim2.fromScale(0.3, 1),
                 LayoutOrder = 2,
                 BackgroundTransparency = 1,
@@ -122,9 +123,140 @@ function Component:render(props)
                     SortOrder = Enum.SortOrder.LayoutOrder,
                     Padding = UDim.new(0, 10),
                 }),
+                x1Nuke = Create(Purchasable, {
+                    Type = "Nukes",
+                    ProductId = 2655042481,
+                    Name = "x1 Nuke",
+                    LayoutOrder = 0,
+                    Price = 99,
+                }),
+                x3Nuke = Create(Purchasable, {
+                    Type = "Nukes",
+                    ProductId = 2655042631,
+                    Name = "x3 Nuke",
+                    LayoutOrder = 2,
+                    Price = 269,
+                }),
+                x5Nuke = Create(Purchasable, {
+                    Type = "Nukes",
+                    ProductId = 2685612748,
+                    Name = "x5 Nuke",
+                    LayoutOrder = 3,
+                    Price = 449,
+                }),
+                x10Nuke = Create(Purchasable, {
+                    Type = "Nukes",
+                    ProductId = 2685613362,
+                    Name = "x10 Nuke",
+                    LayoutOrder = 4,
+                    Price = 879,
+                }),
+                x25Nuke = Create(Purchasable, {
+                    Type = "Nukes",
+                    ProductId = 2685613743,
+                    Name = "x25 Nuke",
+                    LayoutOrder = 5,
+                    Price = 1749,
+                })
+            }),
+            DoubleSize_Frame = Create("Frame", {
+                Size = UDim2.fromScale(0.3, 1),
+                LayoutOrder = 2,
+                BackgroundTransparency = 1,
+            }, {
+                ListLayout = Create("UIListLayout", {
+                    FillDirection = Enum.FillDirection.Vertical,
+                    HorizontalAlignment = Enum.HorizontalAlignment.Center,
+                    VerticalAlignment = Enum.VerticalAlignment.Center,
+                    SortOrder = Enum.SortOrder.LayoutOrder,
+                    Padding = UDim.new(0, 10),
+                }),
+                x1DoubleSize = Create(Purchasable, {
+                    Type = "DoubleSizes",
+                    ProductId = 2684646070,
+                    Name = "x1 Double Size",
+                    LayoutOrder = 1,
+                    Price = 85,
+                }),
+                x3DoubleSize = Create(Purchasable, {
+                    Type = "DoubleSizes",
+                    ProductId = 2685615691,
+                    Name = "x3 Double Size",
+                    LayoutOrder = 2,
+                    Price = 239,
+                }),
+                x5DoubleSize = Create(Purchasable, {
+                    Type = "DoubleSizes",
+                    ProductId = 2685612748,
+                    Name = "x5 Double Size",
+                    LayoutOrder = 3,
+                    Price = 449,
+                }),
+                x10DoubleSize = Create(Purchasable, {
+                    Type = "DoubleSizes",
+                    ProductId = 2685616546,
+                    Name = "x10 Double Size",
+                    LayoutOrder = 4,
+                    Price = 709,
+                }),
+                x25DoubleSize = Create(Purchasable, {
+                    Type = "DoubleSizes",
+                    ProductId = 2685616938,
+                    Name = "x25 Double Size",
+                    LayoutOrder = 5,
+                    Price = 1599,
+                })
+            }),
+            Shield_Frame = Create("Frame", {
+                Size = UDim2.fromScale(0.3, 1),
+                LayoutOrder = 2,
+                BackgroundTransparency = 1,
+            }, {
+                ListLayout = Create("UIListLayout", {
+                    FillDirection = Enum.FillDirection.Vertical,
+                    HorizontalAlignment = Enum.HorizontalAlignment.Center,
+                    VerticalAlignment = Enum.VerticalAlignment.Center,
+                    SortOrder = Enum.SortOrder.LayoutOrder,
+                    Padding = UDim.new(0, 10),
+                }),
+                x1Shield = Create(Purchasable, {
+                    Type = "Shields",
+                    ProductId = 2684646589,
+                    Name = "x1 Shield",
+                    LayoutOrder = 1,
+                    Price = 19,
+                }),
+                x3Shield = Create(Purchasable, {
+                    Type = "Shields",
+                    ProductId = 2685618054,
+                    Name = "x3 Shield",
+                    LayoutOrder = 2,
+                    Price = 49,
+                }),
+                x5Shield = Create(Purchasable, {
+                    Type = "Shields",
+                    ProductId = 2685618614,
+                    Name = "x5 Shield",
+                    LayoutOrder = 3,
+                    Price = 89,
+                }),
+                x10Shield = Create(Purchasable, {
+                    Type = "Shields",
+                    ProductId = 2685618986,
+                    Name = "x10 Shield",
+                    LayoutOrder = 4,
+                    Price = 179,
+                }),
+                x25Shield = Create(Purchasable, {
+                    Type = "Shields",
+                    ProductId = 2685619299,
+                    Name = "x25 Shield",
+                    LayoutOrder = 5,
+                    Price = 349,
+                })
             }),
             Currency = Create("Frame", {
-                Size = UDim2.fromScale(1, 1),
+                Size = UDim2.fromScale(0.4, 1),
                 LayoutOrder = 3,
                 BackgroundTransparency = 1,
                 [Roact.Ref] = self.CurrencyRef
@@ -135,6 +267,89 @@ function Component:render(props)
                     VerticalAlignment = Enum.VerticalAlignment.Center,
                     SortOrder = Enum.SortOrder.LayoutOrder,
                     Padding = UDim.new(0, 10),
+                }),
+                x100Gems = Create(Purchasable, {
+                    Type = "Gems",
+                    ProductId = 2685626330,
+                    Name = "+100 Gems",
+                    LayoutOrder = 1,
+                    Price = 99,
+                }),
+                x200Gems = Create(Purchasable, {
+                    Type = "Gems",
+                    ProductId = 2685626652,
+                    Name = "+200 Gems",
+                    LayoutOrder = 2,
+                    Price = 189,
+                }),
+                x500Gems = Create(Purchasable, {
+                    Type = "Gems",
+                    ProductId = 2685626983,
+                    Name = "+500 Gems",
+                    LayoutOrder = 3,
+                    Price = 399,
+                }),
+                x1000Gems = Create(Purchasable, {
+                    Type = "Gems",
+                    ProductId = 2685627345,
+                    Name = "+1K Gems",
+                    LayoutOrder = 4,
+                    Price = 1069,
+                }),
+                x10000Gems = Create(Purchasable, {
+                    Type = "Gems",
+                    ProductId = 2685627731,
+                    Name = "+10K Gems",
+                    LayoutOrder = 5,
+                    Price = 3699,
+                }),
+            }),
+            Currency2 = Create("Frame", {
+                Size = UDim2.fromScale(0.4, 1),
+                LayoutOrder = 3,
+                BackgroundTransparency = 1,
+            }, {
+                ListLayout = Create("UIListLayout", {
+                    FillDirection = Enum.FillDirection.Vertical,
+                    HorizontalAlignment = Enum.HorizontalAlignment.Center,
+                    VerticalAlignment = Enum.VerticalAlignment.Center,
+                    SortOrder = Enum.SortOrder.LayoutOrder,
+                    Padding = UDim.new(0, 10),
+                }),
+                x1000Cash = Create(Purchasable, {
+                    Type = "Cash",
+                    ProductId = 2685628976,
+                    Name = "+1K Cash",
+                    LayoutOrder = 1,
+                    Price = 19,
+                }),
+                x2000Cash = Create(Purchasable, {
+                    Type = "Cash",
+                    ProductId = 2685629721,
+                    Name = "+2K Cash",
+                    LayoutOrder = 2,
+                    Price = 35,
+                }),
+                x10000Cash = Create(Purchasable, {
+                    Type = "Cash",
+                    ProductId = 2685630064,
+                    Name = "+10K Cash",
+                    LayoutOrder = 3,
+                    Price = 169,
+                }),
+                x25000Cash = Create(Purchasable, {
+                    Type = "Cash",
+                    ProductId = 2685630390,
+                    Name = "+25K Cash",
+                    LayoutOrder = 4,
+                    Price = 359,
+                }),
+                x100000Cash = Create(Purchasable, {
+                    Type = "Cash",
+                    ProductId = 2685630846,
+                    Name = "+100K Cash",
+                    LayoutOrder = 5,
+                    Price = 1399,
                 }),
             }),
             Passes = Create("Frame", {
@@ -149,6 +364,22 @@ function Component:render(props)
                     VerticalAlignment = Enum.VerticalAlignment.Center,
                     SortOrder = Enum.SortOrder.LayoutOrder,
                     Padding = UDim.new(0, 10),
+                }),
+                DoubleSizeCollection = Create(Purchasable, {
+                    Type = "Gamepass",
+                    ProductId = 960760664,
+                    Name = "Collect 2x Size",
+                    LayoutOrder = 1,
+                    Price = 499,
+                    Gamepass = true,
+                }),
+                UnlimitedNukes = Create(Purchasable, {
+                    Type = "Gamepass",
+                    ProductId = 961004251,
+                    Name = "Unlimited Nukes!",
+                    LayoutOrder = 2,
+                    Price = 4999,
+                    Gamepass = true,
                 }),
             }),
         }),
@@ -188,12 +419,14 @@ function Component:render(props)
                 VerticalAlignment = Enum.VerticalAlignment.Center,
             }),
             Bundles = Create(NavBarButton, {
+                LayoutOrder = 1,
                 Text = "BUNDLES",
                 Callback = function()
                     TweenService:Create(self.PurchaseFrameRef:getValue(), TweenInfo.new(0.25), {CanvasPosition = Vector2.new(0, 0)}):Play()
                 end,
             }),
             Powers = Create(NavBarButton, {
+                LayoutOrder = 2,
                 Text = "POWERS",
                 Callback = function()
                     local Value = self.BundleRef:getValue().AbsoluteSize.X
@@ -201,6 +434,7 @@ function Component:render(props)
                 end,
             }),
             Currency = Create(NavBarButton, {
+                LayoutOrder = 3,
                 Text = "CURRENCY",
                 Callback = function()
                     local Value = self.BundleRef:getValue().AbsoluteSize.X + self.PowersRef:getValue().AbsoluteSize.X
@@ -209,6 +443,7 @@ function Component:render(props)
             }),
             Passes = Create(NavBarButton, {
                 Text = "PASSES",
+                LayoutOrder = 4,
                 Callback = function()
                     local Value = self.BundleRef:getValue().AbsoluteSize.X + self.PowersRef:getValue().AbsoluteSize.X + self.CurrencyRef:getValue().AbsoluteSize.X
                     TweenService:Create(self.PurchaseFrameRef:getValue(), TweenInfo.new(0.25), {CanvasPosition = Vector2.new(Value, 0)}):Play()

@@ -9,8 +9,8 @@ local Abbrieviate = require(ReplicatedStorage.Shared.Abbrieviate)
 
 local Options = {
     ["Cash"] = "rbxassetid://103682553516230",
-    ["Nukes"] = "",
-    ["DoubleSizes"] = "",
+    ["Nukes"] = "rbxassetid://71119774646288",
+    ["DoubleSizes"] = "rbxassetid://92606636749198",
     ["Shields"] = "rbxassetid://103576440502718",
     ["Gems"] = "rbxassetid://122277774979051",
 }

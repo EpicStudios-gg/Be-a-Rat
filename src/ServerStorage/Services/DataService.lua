@@ -96,11 +96,74 @@ local Products = {
 	[2655042631] = function(Profile, Player) -- 3x POISON NUKE
 		DataService:SetKey(Player, "Nukes", Profile.Data.Nukes + 3)
 	end,
+	[2685612748] = function(Profile, Player) -- 5x POISON NUKE
+		DataService:SetKey(Player, "Nukes", Profile.Data.Nukes + 5)
+	end,
+	[2685613362] = function(Profile, Player) -- 10x POISON NUKE
+		DataService:SetKey(Player, "Nukes", Profile.Data.Nukes + 10)
+	end,
+	[2685613743] = function(Profile, Player) -- 25x POISON NUKE
+		DataService:SetKey(Player, "Nukes", Profile.Data.Nukes + 25)
+	end,
 	[2684646070] = function(Profile, Player) -- 1x Double Sizes
 		DataService:SetKey(Player, "DoubleSizes", Profile.Data.DoubleSizes + 1)
 	end,
+	[2685615691] = function(Profile, Player) -- 3x Double Sizes
+		DataService:SetKey(Player, "DoubleSizes", Profile.Data.DoubleSizes + 3)
+	end,
+	[2685616006] = function(Profile, Player) -- 5x Double Sizes
+		DataService:SetKey(Player, "DoubleSizes", Profile.Data.DoubleSizes + 5)
+	end,
+	[2685616546] = function(Profile, Player) -- 10x Double Sizes
+		DataService:SetKey(Player, "DoubleSizes", Profile.Data.DoubleSizes + 10)
+	end,
+	[2685616938] = function(Profile, Player) -- 25x Double Sizes
+		DataService:SetKey(Player, "DoubleSizes", Profile.Data.DoubleSizes + 25)
+	end,
 	[2684646589] = function(Profile, Player) -- 1x Shield
 		DataService:SetKey(Player, "Shields", Profile.Data.Shields + 1)
+	end,
+	[2685618054] = function(Profile, Player) -- 3x Shield
+		DataService:SetKey(Player, "Shields", Profile.Data.Shields + 1)
+	end,
+	[2685618614] = function(Profile, Player) -- 5x Shield
+		DataService:SetKey(Player, "Shields", Profile.Data.Shields + 1)
+	end,
+	[2685618986] = function(Profile, Player) -- 10x Shield
+		DataService:SetKey(Player, "Shields", Profile.Data.Shields + 1)
+	end,
+	[2685619299] = function(Profile, Player) -- 25x Shield
+		DataService:SetKey(Player, "Shields", Profile.Data.Shields + 1)
+	end,
+	[2685628976] = function(Profile, Player) -- +1K Cash
+		DataService:SetKey(Player, "Cash", Profile.Data.Cash + 1000)
+	end,
+	[2685629721] = function(Profile, Player) -- +2K Cash
+		DataService:SetKey(Player, "Cash", Profile.Data.Cash + 2000)
+	end,
+	[2685630064] = function(Profile, Player) -- +10K Cash
+		DataService:SetKey(Player, "Cash", Profile.Data.Cash + 10000)
+	end,
+	[2685630390] = function(Profile, Player) -- +25K Cash
+		DataService:SetKey(Player, "Cash", Profile.Data.Cash + 25000)
+	end,
+	[2685630846] = function(Profile, Player) -- +100K Cash
+		DataService:SetKey(Player, "Cash", Profile.Data.Cash + 100000)
+	end,
+	[2685626330] = function(Profile, Player) -- +100 Gems
+		DataService:SetKey(Player, "Gems", Profile.Data.Gems + 100)
+	end,
+	[2685626652] = function(Profile, Player) -- +200 Gems
+		DataService:SetKey(Player, "Gems", Profile.Data.Gems + 200)
+	end,
+	[2685626983] = function(Profile, Player) -- +500 Gems
+		DataService:SetKey(Player, "Gems", Profile.Data.Gems + 500)
+	end,
+	[2685627345] = function(Profile, Player) -- +1K Gems
+		DataService:SetKey(Player, "Gems", Profile.Data.Gems + 1000)
+	end,
+	[2685627731] = function(Profile, Player) -- +10K Gems
+		DataService:SetKey(Player, "Gems", Profile.Data.Gems + 10000)
 	end,
 }
 

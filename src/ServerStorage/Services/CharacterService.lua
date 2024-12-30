@@ -202,10 +202,13 @@ function CharacterService.Client:EatFood(Player: Player, Food: Instance)
     if isTouchValid(Character, FoodPos, self.Server.Sizes[Player.Name]) then 
 
         local FoodAmount = Food:GetAttribute("Size")
+        if Player:HasTag("DoubleCollections") then
+            FoodAmount *= 2
+        end
         local FoodEaten = self.Size:GetFor(Player)
         local newSize = FoodEaten + FoodAmount
-        self.Size:SetFor(Player, Food:GetAttribute("Size") + FoodEaten)
-        Player.leaderstats.Size.Value = Food:GetAttribute("Size")  + FoodEaten
+        self.Size:SetFor(Player, newSize)
+        Player.leaderstats.Size.Value = newSize
         self.Server.Sizes[Player.Name] = newSize
         self.Sizes:Set(TblUtil.Copy(self.Server.Sizes, true))
         Food:SetAttribute("Eaten", true)
@@ -230,10 +233,13 @@ function CharacterService.Client:EatRat(Player: Player, Rat: Model)
 
         --> This will NOT happen eventually.
         local FoodAmount = Size
+        if Player:HasTag("DoubleCollections") then
+            FoodAmount *= 2
+        end
         local FoodEaten = self.Size:GetFor(Player)
         local newSize = FoodEaten + FoodAmount
-        self.Size:SetFor(Player, Size + FoodEaten)
-        Player.leaderstats.Size.Value = Size  + FoodEaten
+        self.Size:SetFor(Player, newSize)
+        Player.leaderstats.Size.Value = newSize
         self.Server.Sizes[Player.Name] = newSize
         self.Sizes:Set(TblUtil.Copy(self.Server.Sizes, true))
 
