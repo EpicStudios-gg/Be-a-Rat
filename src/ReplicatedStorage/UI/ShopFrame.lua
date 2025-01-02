@@ -35,6 +35,7 @@ function Component:init(props)
     self.CurrencyRef = Ref()
     self.PassesRef = Ref()
     self.PurchaseFrameRef = Ref()
+    self.TweenRef = Ref()
 end
 
 function Component:didMount()
@@ -42,7 +43,12 @@ function Component:didMount()
 end
 
 function Component:willUpdate(NextProps, NextState)
-
+    if NextProps.Visible and not self.props.Visible then
+        self.TweenRef:getValue().Size = UDim2.fromScale(0, 0)
+        TweenService:Create(self.TweenRef:getValue(), TweenInfo.new(0.5, Enum.EasingStyle.Back), {
+            Size = UDim2.fromScale(0.74, 0.74)
+        }):Play()
+    end
 end
 
 function Component:render(props)
@@ -52,6 +58,7 @@ function Component:render(props)
         AnchorPoint = Vector2.new(0.5, 0.5),
         Visible = self.props.Visible,
         BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+        [Roact.Ref] = self.TweenRef
     }, {
         PurchasingFrame = Create("ScrollingFrame", {
             Size = UDim2.fromScale(0.95, 0.75),

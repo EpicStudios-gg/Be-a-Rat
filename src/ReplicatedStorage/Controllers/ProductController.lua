@@ -1,4 +1,5 @@
 local Lighting = game:GetService("Lighting")
+local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
@@ -33,9 +34,16 @@ local ProductController = Knit.CreateController{
 
 function ProductController:KnitStart()
     ProductService = Knit.GetService("ProductService")
+    NotificationController = Knit.GetController("NotificationController")
 
     ProductService.NukeLighting:Connect(function()
         self:SetLighting()
+    end)
+
+    MarketplaceService.PromptProductPurchaseFinished:Connect(function(UserId, ProductId, isPurchased)
+        local Context = if isPurchased then "Positive" else "Negative"
+        local Msg = if isPurchased then `Successful purchase!` else `Purchase unsuccessful!`
+        NotificationController:Notify(Msg, Context)
     end)
 end
 

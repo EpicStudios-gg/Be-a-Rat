@@ -9,6 +9,7 @@ local Rodux = script.Parent.Parent.Rodux
 --> Knit Services
 local CharacterService = Knit.GetService("CharacterService")
 local ProductService = Knit.GetService("ProductService")
+local NotificationController = Knit.GetController("NotificationController")
 
 --> Roact Methods
 local Create = Roact.createElement
@@ -60,8 +61,9 @@ local function BottomBarFrame(props)
                 Size = UDim2.fromScale(0.33, 1),
                 Available = props.DoubleSizes,
                 Callback = function()
-                    ProductService:DoubleSize():andThen(function(Result)
-                        warn(Result)
+                    ProductService:DoubleSize():andThen(function(Result, Msg)
+                        local Context = if not Result then 'Negative' else 'Positive'
+                        NotificationController:Notify(Msg, Context)
                     end)
                 end,
             }),
@@ -75,8 +77,9 @@ local function BottomBarFrame(props)
                 Size = UDim2.fromScale(0.33, 1),
                 Available = props.Nukes,
                 Callback = function()
-                    ProductService:FireNuke():andThen(function(Result)
-                        warn(Result)
+                    ProductService:FireNuke():andThen(function(Result, Msg)
+                        local Context = if not Result then 'Negative' else 'Positive'
+                        NotificationController:Notify(Msg, Context)
                     end)
                 end,
             }),
@@ -90,8 +93,9 @@ local function BottomBarFrame(props)
                 Available = props.Shields,
                 Size = UDim2.fromScale(0.33, 1),
                 Callback = function()
-                    ProductService:ActivateShield():andThen(function(Result)
-                        warn(Result)
+                    ProductService:ActivateShield():andThen(function(Result, Msg)
+                        local Context = if not Result then 'Negative' else 'Positive'
+                        NotificationController:Notify(Msg, Context)
                     end)
                 end,
             }),

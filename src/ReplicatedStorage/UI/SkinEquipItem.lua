@@ -1,5 +1,6 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local Packages = ReplicatedStorage.Packages
 local Roact = require(Packages.roact)
@@ -9,6 +10,8 @@ local SkinEquipItem = Roact.PureComponent:extend("SkinEquipItem")
 
 local Create = Roact.createElement
 local Ref = Roact.createRef
+
+local NotificationController = Knit.GetController("NotificationController")
 
 SkinEquipItem.defaultProps = {
     RatName = "Basic",
@@ -118,7 +121,12 @@ function SkinEquipItem:render()
             Text = "",
             [Roact.Event.Activated] = function()
                 Knit.GetService("InventoryService"):Equip(self.props.RatName):andThen(function(Result, Message)
-                    
+                    if Result then
+                        NotificationController:Notify(Message, `Positive`)
+                        SoundService.EquipSound:Play()
+                    else
+                        NotificationController:Notify(Message, `Negative`)
+                    end
                 end)
             end,
             [Roact.Event.MouseEnter] = function()

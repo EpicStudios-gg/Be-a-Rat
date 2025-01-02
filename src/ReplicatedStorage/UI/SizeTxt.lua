@@ -19,7 +19,7 @@ local function Component(props)
         ResetOnSpawn = false,
         StudsOffset = Vector3.new(0, 0, 0),
         AlwaysOnTop = true,
-        MaxDistance = 500,
+        MaxDistance = 150,
     }, {
         Text = Create('TextLabel', {
             Size = UDim2.fromScale(1, 1),

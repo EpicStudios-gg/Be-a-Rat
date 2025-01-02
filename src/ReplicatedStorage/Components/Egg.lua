@@ -14,6 +14,7 @@ local EggProximityComponent = require(ReplicatedStorage.Client.UI.EggProximity)
 local Eggs = Component.new{ Tag = "Egg" }
 
 local LootboxService = Knit.GetService("LootboxService")
+local NotificationController = Knit.GetController("NotificationController")
 
 function Eggs:Construct()
     self._trove = Trove.new()
@@ -60,7 +61,7 @@ function Eggs:CreateUi()
                 if result then
                     Knit.GetController("ProductController"):HatchEgg(self.Instance.Name, item)
                 else
-                    
+                    NotificationController:Notify(`You need more cash to purchase this Egg!`, `Negative`)
                 end
             end)
             Roact.unmount(mounted)

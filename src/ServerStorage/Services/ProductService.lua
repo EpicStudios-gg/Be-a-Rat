@@ -42,8 +42,8 @@ end
 function ProductService.Client:FireNuke(Player: Player)
     local Nukes = select(2, DataService:GetKey(Player, "Nukes"):await())
     if Nukes > 0 or Player:HasTag("UnlimitedNukes") then
-        if not Player:GetAttribute("IsRat") then return false end
-        if self.NukeInProgress then return false end
+        if not Player:GetAttribute("IsRat") then return false, `You must be in-game to fire a nuke!` end
+        if self.NukeInProgress then return false, `There is already a Nuke in progress!` end
         --> Player owns a nuke
         Nukes -= 1
         DataService:SetKey(Player, "Nukes", Nukes)
@@ -51,24 +51,28 @@ function ProductService.Client:FireNuke(Player: Player)
         --> Here we would fire a nuke.
         self.NukeInProgress = true
         Nuke:Fire(Player)
-        print("Nuke fired")
 
         task.delay(10, function()
             self.NukeInProgress = false
         end)
-        return true
+        return true, `Nuke fired!`
     else
         --> Player doesn't own a nuke.
-        self.Server:PurchaseItem(Player, "Nukes")
-        return false
+        local Result = self.Server:PurchaseItem(Player, "Nukes")
+        if not Result then
+            return false, `You cannot afford a Nuke!`
+        else
+            return true, `You have purchased a Nuke!`
+        end
+        return false, `You do not own a Nuke!`
     end
 end
 
 function ProductService.Client:ActivateShield(Player: Player)
     local Shield = select(2, DataService:GetKey(Player, "Shields"):await())
     if Shield > 0 then
-        if not Player:GetAttribute("IsRat") then return false end
-        if Player:GetAttribute("Shield") then return false end
+        if not Player:GetAttribute("IsRat") then return false, `You must be in-game to activate a shield!` end
+        if Player:GetAttribute("Shield") then return false, `You cannot already have a shield activated!` end
         --> Player owns shield currently.
         Shield -= 1
         DataService:SetKey(Player, "Shields", Shield)
@@ -78,10 +82,15 @@ function ProductService.Client:ActivateShield(Player: Player)
         Nuke:Shield(Player)
         
 
-        return true
+        return true, `Shield activated!`
     else
         --> Player doesn't own shield currently.
-        self.Server:PurchaseItem(Player, "Shields")
+        local Result = self.Server:PurchaseItem(Player, "Shields")
+        if not Result then
+            return false, `You cannot afford a Shield!`
+        else
+            return true, `You have purchased a Shield!`
+        end
         return false
     end
 end
@@ -90,7 +99,7 @@ function ProductService.Client:DoubleSize(Player: Player)
     local DoubleSizes = select(2, DataService:GetKey(Player, "DoubleSizes"):await())
 
     if DoubleSizes > 0 then
-        if not Player:GetAttribute("IsRat") then return false end
+        if not Player:GetAttribute("IsRat") then return false, `You must be in-game to activate a x2 Size!`  end
         --> Player owns a double size
         DoubleSizes -= 1
         DataService:SetKey(Player, "DoubleSizes", DoubleSizes)
@@ -99,9 +108,14 @@ function ProductService.Client:DoubleSize(Player: Player)
         print("Size doubled")
         CharacterService:DoubleSize(Player)
 
-        return true
+        return true, `You have activated x2 Size!`
     else
-        self.Server:PurchaseItem(Player, "DoubleSizes")
+        local Result = self.Server:PurchaseItem(Player, "DoubleSizes")
+        if not Result then
+            return false, `You cannot afford a x2 Size!`
+        else
+            return true, `You have purchased a x2 Size!`
+        end
         return false
     end
 end

@@ -1,4 +1,5 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 local Packages = ReplicatedStorage.Packages
 local Roact = require(Packages.roact)
 local RoactRodux = require(Packages["roact-rodux"])
@@ -25,11 +26,16 @@ Inventory.defaultProps = {
 }
 
 function Inventory:init(props)
-
+    self.TweenRef = Ref()
 end
 
 function Inventory:willUpdate(nextProps, nextState)
-
+    if nextProps.Visible and not self.props.Visible then
+        self.TweenRef:getValue().Size = UDim2.fromScale(0, 0)
+        TweenService:Create(self.TweenRef:getValue(), TweenInfo.new(0.5, Enum.EasingStyle.Back), {
+            Size = UDim2.fromScale(0.74, 0.74)
+        }):Play()
+    end
 end
 
 function Inventory:didMount()
@@ -73,6 +79,7 @@ function Inventory:render()
         AnchorPoint = Vector2.new(0.5, 0.5),
         Visible = self.props.Visible,
         BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+        [Roact.Ref] = self.TweenRef
     }, {
         Gradient = Create("UIGradient", {
             Color = ColorSequence.new({

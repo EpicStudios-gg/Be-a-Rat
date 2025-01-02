@@ -99,8 +99,8 @@ local InventoryUi = Create("ScreenGui", {
 
 
 
-Roact.mount(HudUi, PlayerGui)
-Roact.mount(SidebarUi, PlayerGui)
-Roact.mount(ShopUi, PlayerGui)
-Roact.mount(InventoryUi, PlayerGui)
+Roact.mount(HudUi, PlayerGui, `HUD`)
+Roact.mount(SidebarUi, PlayerGui, `Sidebar`)
+Roact.mount(ShopUi, PlayerGui, `Shop`)
+Roact.mount(InventoryUi, PlayerGui, `Inventory`)
 --Roact.mount(testDeathScreen, PlayerGui)
