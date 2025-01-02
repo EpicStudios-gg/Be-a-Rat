@@ -60,7 +60,7 @@ function Component:render()
     }),
   
     Title = Create("TextLabel", {
-      FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+      FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
       Text = self.props.Text,
       TextColor3 = Color3.fromRGB(255, 255, 255),
       TextScaled = true,

@@ -3,6 +3,7 @@ local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 
 local HUDRodux = require(ReplicatedStorage.Client.Rodux.HUD)
+local InventoryRodux = require(ReplicatedStorage.Client.Rodux.Inventory)
 
 local DataController = Knit.CreateController{
     Name = "DataController",
@@ -23,7 +24,14 @@ function DataController:KnitStart()
             Cash = Profile.Cash,
             Gems = Profile.Gems,
         }
-        
+        InventoryRodux:dispatch{
+            type = 'UpdateSkins',
+            Inventory = Profile.Skins,
+        }
+        InventoryRodux:dispatch{
+            type = 'Equipped',
+            Equipped = Profile.EquippedRat,
+        }
     end)
 
 end

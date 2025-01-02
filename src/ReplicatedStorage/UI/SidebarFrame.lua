@@ -20,6 +20,7 @@ local CurrencySidebar = require(script.Parent.CurrencySidebar)
 
 --> RoduxStores
 local ShopRodux = require(Rodux.Shop)
+local InventoryRodux = require(Rodux.Inventory)
 
 local function SidebarFrame(props)
     return Create("Frame", {
@@ -82,6 +83,12 @@ local function SidebarFrame(props)
             }),
             Text = "SKINS",
             LayoutOrder = 4,
+            Callback = function()
+                InventoryRodux:dispatch{
+                    type = "ButtonPress"
+                }
+                Sounds.Click:Play()
+            end,
         }),
         DAILYREWARDS = Create(SidebarButton, {
             ButtonGradient = ColorSequence.new({

@@ -83,7 +83,7 @@ function Prompt:render()
             }),
       
             TextLabel = Create("TextLabel", {
-              FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+              FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
               Text = "HEY",
               TextColor3 = Color3.fromRGB(255, 255, 255),
               TextScaled = true,
@@ -129,7 +129,7 @@ function Prompt:render()
             }),
       
             TextLabel1 = Create("TextLabel", {
-              FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+              FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
               Text = "X",
               TextColor3 = Color3.fromRGB(255, 255, 255),
               TextScaled = true,
@@ -197,7 +197,7 @@ function Prompt:render()
               }),
       
               TextLabel2 = Create("TextLabel", {
-                FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+                FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
                 Text = "YES",
                 TextColor3 = Color3.fromRGB(255, 255, 255),
                 TextScaled = true,
@@ -256,7 +256,7 @@ function Prompt:render()
               }),
       
               TextLabel3 = Create("TextLabel", {
-                FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+                FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
                 Text = "NO",
                 TextColor3 = Color3.fromRGB(255, 255, 255),
                 TextScaled = true,
@@ -291,7 +291,7 @@ function Prompt:render()
             }),
       
             Message = Create("TextLabel", {
-              FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+              FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
               Text = self.props.Message,
               TextColor3 = Color3.fromRGB(255, 255, 255),
               TextScaled = true,

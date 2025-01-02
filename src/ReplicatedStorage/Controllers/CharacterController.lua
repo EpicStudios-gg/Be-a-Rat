@@ -53,7 +53,7 @@ function CharacterController:KnitStart()
         end)
         self.IsRat = true
         TweenService:Create(Sounds.LobbyMusic, TweenInfo.new(0.25), {Volume = 0}):Play()
-        TweenService:Create(Sounds.MatchMusic, TweenInfo.new(0.25), {Volume = 0.3}):Play()
+        TweenService:Create(Sounds.MatchMusic, TweenInfo.new(0.25), {Volume = 1}):Play()
     end)
 
     CharacterService.ResetUI:Connect(function()
@@ -64,7 +64,7 @@ function CharacterController:KnitStart()
             PlayButton = true,
         }
         self.IsRat = false
-        TweenService:Create(Sounds.LobbyMusic, TweenInfo.new(0.25), {Volume = 0.3}):Play()
+        TweenService:Create(Sounds.LobbyMusic, TweenInfo.new(0.25), {Volume = 1}):Play()
         TweenService:Create(Sounds.MatchMusic, TweenInfo.new(0.25), {Volume = 0}):Play()
     end)
 

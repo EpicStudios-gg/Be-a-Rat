@@ -98,7 +98,7 @@ function Component:render()
       }),
   
       TextLabel = Create("TextLabel", {
-        FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+        FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
         Text = "X",
         TextColor3 = Color3.fromRGB(255, 255, 255),
         TextScaled = true,
@@ -144,7 +144,7 @@ function Component:render()
       }),
   
       TextLabel1 = Create("TextLabel", {
-        FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+        FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
         Text = "YOU DIED",
         TextColor3 = Color3.fromRGB(255, 255, 255),
         TextScaled = true,
@@ -207,7 +207,7 @@ function Component:render()
         }),
   
         Desc = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "Respawn with x2 Size",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
@@ -226,7 +226,7 @@ function Component:render()
         }),
   
         Price = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "99",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextSize = 27,
@@ -248,7 +248,7 @@ function Component:render()
         }),
   
         Title1 = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "RESPAWN X2",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
@@ -309,7 +309,7 @@ function Component:render()
         }),
   
         Desc1 = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "Kill and get size",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
@@ -328,7 +328,7 @@ function Component:render()
         }),
   
         Title2 = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "REVENGE & STEAL",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
@@ -347,7 +347,7 @@ function Component:render()
         }),
   
         Price1 = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "199",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextSize = 27,
@@ -412,7 +412,7 @@ function Component:render()
         }),
   
         Title3 = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "RESPAWN",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
@@ -431,7 +431,7 @@ function Component:render()
         }),
   
         Desc2 = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "Respawn with your size",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
@@ -450,7 +450,7 @@ function Component:render()
         }),
   
         Price2 = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "49",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextSize = 27,
@@ -514,7 +514,7 @@ function Component:render()
         }),
   
         Desc3 = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "Kill",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
@@ -533,7 +533,7 @@ function Component:render()
         }),
   
         Title4 = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "REVENGE",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
@@ -552,7 +552,7 @@ function Component:render()
         }),
   
         Price3 = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "49",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextSize = 27,
@@ -625,7 +625,7 @@ function Component:render()
       }),
   
       SecondsLeft = Create("TextLabel", {
-        FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+        FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
         Text = `{math.floor(self.state.SecondsLeft*100)/100} Seconds Left`,
         TextColor3 = Color3.fromRGB(255, 255, 255),
         TextScaled = true,
@@ -685,7 +685,7 @@ function Component:render()
         }),
   
         Size = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "SIZE:",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
@@ -705,7 +705,7 @@ function Component:render()
         }),
   
         Size1 = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "SIZE:",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
@@ -726,7 +726,7 @@ function Component:render()
         }),
   
         TheirSize = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "SIZE:",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
@@ -755,7 +755,7 @@ function Component:render()
         }),
   
         YourSize = Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = "SIZE:",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,

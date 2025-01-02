@@ -9,6 +9,7 @@ local Roact = require(Packages.roact)
 local EggData = require(ReplicatedStorage.Shared.Eggs)
 
 local PromptComponent = require(ReplicatedStorage.Client.UI.Prompt)
+local EggProximityComponent = require(ReplicatedStorage.Client.UI.EggProximity)
 
 local Eggs = Component.new{ Tag = "Egg" }
 
@@ -20,12 +21,30 @@ function Eggs:Construct()
     self.Prompt = Instance.new("ProximityPrompt")
     self.Prompt.ActionText = "Buy" --> Eventually add pricing in.
     self.Prompt.RequiresLineOfSight = false
+    self.Prompt.MaxActivationDistance = 30
     self.Prompt.Parent = self.Instance.Parent.Stands:WaitForChild("Rail")
+    self.Prompt.Style = Enum.ProximityPromptStyle.Custom
 
     self._trove:Add(self.Prompt)
 end
 
 function Eggs:Start()
+    
+    self.EggUi = Roact.createElement(EggProximityComponent, {
+        EggName = self.Instance.Name,
+        EggPrice = EggData[self.Instance.Name].Price,
+        Adornee = self.Instance.Parent.Stands:FindFirstChild("Special", true),
+        PurchaseCallback = function()
+            self:CreateUi()
+        end,
+        AttachedPrompt = self.Prompt,
+    })
+
+    self.mountedEggUI = Roact.mount(self.EggUi, Players.LocalPlayer:WaitForChild("PlayerGui"))
+    self._trove:Add(function()
+        Roact.unmount(self.mountedEggUI)
+    end)
+
     self.Prompt.Triggered:Connect(function()
         self:CreateUi()
     end)

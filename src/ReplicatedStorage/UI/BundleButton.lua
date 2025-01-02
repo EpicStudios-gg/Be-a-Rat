@@ -80,7 +80,7 @@ function BundleButton:render()
                 TextScaled = true,
                 Text = `+{Abbrieviate(Qty, false)}`,
                 TextColor3 = Color3.fromRGB(255, 255, 255),
-                FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+                FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
                 BackgroundTransparency = 1,
             }, {
                 Stroke = Create("UIStroke", {
@@ -142,7 +142,7 @@ function BundleButton:render()
             BackgroundTransparency = 1,
             TextScaled = true,
             Text = self.props.Title,
-            FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+            FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
             TextColor3 = Color3.fromRGB(255, 255, 255),
         }, {
             Stroke = Create("UIStroke", {
@@ -156,7 +156,7 @@ function BundleButton:render()
             Text = `{self.props.Price}`,
             Position = UDim2.fromScale(0, 0.8),
             TextColor3 = Color3.fromRGB(255, 255, 255),
-            FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+            FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
         }, {
             Stroke = Create("UIStroke", {
                 Thickness = 2,

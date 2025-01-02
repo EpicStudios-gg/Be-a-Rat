@@ -176,7 +176,7 @@ function Egg:render()
 
             }),
             TextLabel = Create("TextLabel", {
-              FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+              FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
               Text = `{self.props.HatchedItem.Name} hatched!`,
               TextColor3 = Color3.fromRGB(255, 255, 255),
               TextScaled = true,

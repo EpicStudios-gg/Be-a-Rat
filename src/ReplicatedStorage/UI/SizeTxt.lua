@@ -26,7 +26,7 @@ local function Component(props)
             TextScaled = true,
             Text = Abbrieviate(Size),
             BackgroundTransparency = 1,
-            FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+            FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
             TextColor3 = if PlayerSize >= Size then Color3.fromRGB(0, 255, 0) else Color3.fromRGB(255, 0, 0)
         }, {
             Stroke = Create('UIStroke', {

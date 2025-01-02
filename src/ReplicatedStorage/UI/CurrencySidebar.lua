@@ -54,7 +54,7 @@ function Component:render()
     LayoutOrder = self.props.LayoutOrder,
   }, {
     Title = Create("TextLabel", {
-      FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+      FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
       Text = self.props.Currency,
       TextColor3 = Color3.fromRGB(255, 255, 255),
       TextScaled = true,
@@ -92,7 +92,7 @@ function Component:render()
       }),
   
       Title1 = Create("TextLabel", {
-        FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+        FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
         Text = "+",
         TextColor3 = Color3.fromRGB(255, 255, 255),
         TextScaled = true,

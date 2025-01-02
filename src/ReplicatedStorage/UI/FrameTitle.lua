@@ -49,7 +49,7 @@ local function Component(props)
         }),
       
         Create("TextLabel", {
-          FontFace = Font.new("rbxasset://fonts/families/Bangers.json"),
+          FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
           Text = props.Title,
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,

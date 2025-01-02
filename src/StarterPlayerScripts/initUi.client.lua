@@ -24,10 +24,12 @@ local Rodux = ReplicatedStorage.Client.Rodux
 local BottomButtonFrame = require(UI.BottomButtonFrame)
 local SidebarFrame = require(UI.SidebarFrame)
 local ShopFrame = require(UI.ShopFrame)
+local InventoryFrame = require(UI.Inventory)
 
 --> Relevant Stores
 local HUDStore = require(Rodux.HUD)
 local ShopStore = require(Rodux.Shop)
+local InventoryStore = require(Rodux.Inventory)
 
 local HudUi = Create("ScreenGui", {
     ResetOnSpawn = false,
@@ -80,10 +82,25 @@ local ShopUi = Create("ScreenGui", {
     })
 })
 
+local InventoryUi = Create("ScreenGui", {
+    ResetOnSpawn = false,
+    IgnoreGuiInset = false,
+    Name = "Inventory",
+    ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+}, {
+    StoreProvider = Create(RoactRodux.StoreProvider, {
+        store = InventoryStore
+    }, {
+        InventoryFrame = Create(InventoryFrame, {
+            Visible = false,
+        })
+    })
+})
 
 
 
 Roact.mount(HudUi, PlayerGui)
 Roact.mount(SidebarUi, PlayerGui)
 Roact.mount(ShopUi, PlayerGui)
+Roact.mount(InventoryUi, PlayerGui)
 --Roact.mount(testDeathScreen, PlayerGui)
