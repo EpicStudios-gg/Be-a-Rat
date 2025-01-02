@@ -30,7 +30,7 @@ function DataController:KnitStart()
         }
         InventoryRodux:dispatch{
             type = 'Equipped',
-            Equipped = Profile.EquippedRat,
+            Equipped = if Profile.EquippedRat then Profile.EquippedRat else "Basic",
         }
     end)
 

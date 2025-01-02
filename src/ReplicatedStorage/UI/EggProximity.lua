@@ -36,6 +36,7 @@ end
 function Component:render()
     return Create("BillboardGui", {
         Active = true,
+        ResetOnSpawn = false,
         AlwaysOnTop = true,
         ClipsDescendants = true,
         ExtentsOffsetWorldSpace = Vector3.new(0, 1, 0),
