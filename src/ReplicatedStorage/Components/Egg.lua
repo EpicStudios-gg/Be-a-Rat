@@ -58,10 +58,9 @@ function Eggs:CreateUi()
         YesCallback = function()
             LootboxService:PurchaseEgg(self.Instance.Name):andThen(function(result, item)
                 if result then
-                    warn(item)
                     Knit.GetController("ProductController"):HatchEgg(self.Instance.Name, item)
                 else
-                    warn(`fail`)
+                    
                 end
             end)
             Roact.unmount(mounted)
