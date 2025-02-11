@@ -9,6 +9,7 @@ local Promise = require(Packages.promise)
 local TblUtil = require(Packages["table-util"])
 local Sizing = require(ReplicatedStorage.Shared.Sizing)
 local Rat = ReplicatedStorage.Assets.RatRig
+local Nuke = require(ReplicatedStorage.Shared.Nuke)
 
 local Rats = require(ReplicatedStorage.Shared.Rats)
 
@@ -174,6 +175,7 @@ function CharacterService:LoadRat(Player: Player)
         self.Client.ResetCamera:Fire(Player, newRat)
         Player:SetAttribute("IsRat", true)
         self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
+        Nuke:Shield(Player)
         
         Player.Character.Humanoid.Died:Once(function()
             Player:SetAttribute("IsRat", false)
