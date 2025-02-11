@@ -21,6 +21,9 @@ local GamepassFunctions = {
     [960760664] = function(Player: Player) --> Double Collections
         Player:AddTag("DoubleCollections")
     end,
+    [960137845] = function(Player: Player)
+        Player:AddTag("VIP")
+    end,
 }
 
 function GamepassService:KnitStart()

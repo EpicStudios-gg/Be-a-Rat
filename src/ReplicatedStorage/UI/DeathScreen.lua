@@ -727,7 +727,7 @@ function Component:render()
   
         TheirSize = Create("TextLabel", {
           FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
-          Text = "SIZE:",
+          Text = self.props.TheirSize,
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
           TextSize = 14,
@@ -756,7 +756,7 @@ function Component:render()
   
         YourSize = Create("TextLabel", {
           FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
-          Text = "SIZE:",
+          Text = self.props.YourSize,
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
           TextSize = 14,
