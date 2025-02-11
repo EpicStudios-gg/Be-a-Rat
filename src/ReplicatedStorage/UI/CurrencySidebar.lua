@@ -4,6 +4,8 @@ local Packages = ReplicatedStorage.Packages
 local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
 
+local Shop = require(ReplicatedStorage.Client.Rodux.Shop)
+
 --> Roact Methods
 local Create = Roact.createElement
 local Ref = Roact.createRef

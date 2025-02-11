@@ -78,7 +78,7 @@ function Component:render()
           BorderColor3 = Color3.fromRGB(0, 0, 0),
           BorderSizePixel = 0,
           Position = UDim2.fromScale(0.5, 0.5),
-          Size = UDim2.fromScale(0.7, 0.8),
+          Size = UDim2.fromScale(0.6, 0.6),
         }, {
           UIStroke1 = Create("UIStroke", {
             Thickness = 3,
@@ -105,11 +105,42 @@ function Component:render()
           BorderColor3 = Color3.fromRGB(0, 0, 0),
           BorderSizePixel = 0,
           Position = UDim2.fromScale(0.025, 0.45),
-          Size = UDim2.fromScale(0.2, 0.5),
+          Size = UDim2.fromScale(0.1, 0.5),
         }, {
           UIStroke1 = Create("UIStroke", {
             Thickness = 3,
           }),
+        }),
+        Price = Create("Frame", {
+          Size = UDim2.fromScale(0.5, 0.35),
+          Position = UDim2.fromScale(0.55, -0.1),
+          AnchorPoint = Vector2.new(0.5, 0),
+          BackgroundTransparency = 1,
+          Visible = if self.props.Price then true else false
+        }, {
+          Img = Create("ImageLabel", {
+            Image = "rbxassetid://122277774979051",
+            BackgroundTransparency = 1,
+            ScaleType = Enum.ScaleType.Fit,
+            Size = UDim2.fromScale(0.3, 1),
+            AnchorPoint = Vector2.new(0.5, 0),
+            Position = UDim2.fromScale(0.2, 0),
+          }),
+          Text = Create("TextLabel", {
+            Size = UDim2.fromScale(0.6, 1),
+            FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
+            BackgroundTransparency = 1,
+            TextColor3 = Color3.fromRGB(255, 255, 255),
+            AnchorPoint = Vector2.new(0.5, 0),
+            Position = UDim2.fromScale(0.8, 0),
+            Text = self.props.Price,
+            TextScaled = true,
+            TextXAlignment = Enum.TextXAlignment.Left,
+          }, {
+            Stroke = Create("UIStroke", {
+              Thickness = 2,
+            })
+          })
         }),
 
 

@@ -49,6 +49,12 @@ local function SidebarFrame(props)
             Currency = props.Gems,
             Image = "rbxassetid://122277774979051",
             LayoutOrder = 1,
+            Callback = function()
+                ShopRodux:dispatch{
+                    type = "Update",
+                    Visible = true
+                }
+            end,
         }),
         CashCurrency = Create(CurrencySidebar, {
             ButtonGradient = ColorSequence.new({
@@ -58,6 +64,12 @@ local function SidebarFrame(props)
             Currency = props.Cash,
             Image = "rbxassetid://103682553516230",
             LayoutOrder = 2,
+            Callback = function()
+                ShopRodux:dispatch{
+                    type = "Update",
+                    Visible = true
+                }
+            end,
         }),
 
         --> Buttons
@@ -90,14 +102,14 @@ local function SidebarFrame(props)
                 Sounds.Click:Play()
             end,
         }),
-        DAILYREWARDS = Create(SidebarButton, {
+        --[[DAILYREWARDS = Create(SidebarButton, {
             ButtonGradient = ColorSequence.new({
                 ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 16)),
                 ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 110, 26))
             }),
             Text = "DAILY REWARDS",
             LayoutOrder = 4,
-        }),
+        }),]]
         --[[TIMEDREWARDS = Create(SidebarButton, {
             ButtonGradient = ColorSequence.new({
                 ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 0, 4)),

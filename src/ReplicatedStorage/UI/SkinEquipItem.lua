@@ -6,6 +6,8 @@ local Packages = ReplicatedStorage.Packages
 local Roact = require(Packages.roact)
 local Knit = require(Packages.knit)
 
+local Rats = require(ReplicatedStorage.Shared.Rats)
+
 local SkinEquipItem = Roact.PureComponent:extend("SkinEquipItem")
 
 local Create = Roact.createElement
@@ -83,6 +85,15 @@ function SkinEquipItem:render()
             TextScaled = true,
             TextColor3 = Color3.fromRGB(0, 0, 0),
             Text = self.props.RatName,
+            BackgroundTransparency = 1,
+        }),
+        GrowthAccelerator = Create("TextLabel", {
+            Size = UDim2.fromScale(0.7, 0.2),
+            Position = UDim2.fromScale(0.15, -0.05),
+            FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
+            TextScaled = true,
+            TextColor3 = Color3.fromRGB(0, 0, 0),
+            Text = `x{Rats[self.props.RatName].GrowthAccelerator} Size`,
             BackgroundTransparency = 1,
         }),
         Camera = Create("Camera", {

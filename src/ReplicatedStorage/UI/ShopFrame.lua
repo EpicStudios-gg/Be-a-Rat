@@ -388,6 +388,14 @@ function Component:render(props)
                     Price = 4999,
                     Gamepass = true,
                 }),
+                VIP = Create(Purchasable, {
+                    Type = "Gamepass",
+                    ProductId = 960137845,
+                    Name = "VIP",
+                    LayoutOrder = 3,
+                    Price = 299,
+                    Gamepass = true,
+                }),
             }),
         }),
         Gradient = Create("UIGradient", {

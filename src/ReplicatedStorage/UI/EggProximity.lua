@@ -3,6 +3,9 @@ local TweenService = game:GetService("TweenService")
 local Packages = ReplicatedStorage.Packages
 local Roact = require(Packages.roact)
 
+local Eggs = require(ReplicatedStorage.Shared.Eggs)
+local RatImage = require(script.Parent.RatImage)
+
 local Create = Roact.createElement
 local Ref = Roact.createRef
 
@@ -34,6 +37,39 @@ function Component:didMount()
 end
 
 function Component:render()
+  local ItemsByChances = {}
+  local TotalWeight = 0
+  local Available = Eggs[self.props.EggName].Weights
+  for Index, Egg in pairs (Available) do
+    ItemsByChances[Egg.Name] = Egg.Weight
+    TotalWeight += Egg.Weight
+  end
+
+  local Chances = {}
+  Chances["UICorner"] = Create("UICorner", {
+    CornerRadius = UDim.new(0.1, 0),
+  })
+
+  Chances["GridLayout"] = Create("UIGridLayout", {
+    CellPadding = UDim2.fromScale(0.05, 0.05),
+    CellSize = UDim2.fromScale(0.25, 0.35),
+    FillDirectionMaxCells = 3,
+    SortOrder = Enum.SortOrder.LayoutOrder,
+  })
+
+  Chances["Padding"] = Create("UIPadding", {
+    PaddingLeft = UDim.new(0.1, 0),
+    PaddingTop = UDim.new(0.05, 0),
+  })
+
+  for RatName, RatChance in pairs (ItemsByChances) do
+    Chances[RatName] = Create(RatImage, {
+      RatName = RatName,
+      RatChance = math.floor((RatChance/TotalWeight)*100),
+      RatModel = ReplicatedStorage.Assets.Rats:FindFirstChild(`{RatName}Rat`)
+    })
+  end
+
     return Create("BillboardGui", {
         Active = true,
         ResetOnSpawn = false,
@@ -61,23 +97,7 @@ function Component:render()
             BorderColor3 = Color3.fromRGB(0, 0, 0),
             BorderSizePixel = 0,
             Size = UDim2.fromScale(1, 0.4),
-            }, {
-            UICorner = Create("UICorner", {
-              CornerRadius = UDim.new(0.1, 0),
-            }),
-      
-            UIGridLayout = Create("UIGridLayout", {
-              CellPadding = UDim2.fromScale(0.05, 0.05),
-              CellSize = UDim2.fromScale(0.25, 0.35),
-              FillDirectionMaxCells = 3,
-              SortOrder = Enum.SortOrder.LayoutOrder,
-            }),
-      
-            UIPadding = Create("UIPadding", {
-              PaddingLeft = UDim.new(0.1, 0),
-              PaddingTop = UDim.new(0.05, 0),
-            }),
-        }),
+            }, Chances),
       
         PurchaseButton = Create("Frame", {
             AnchorPoint = Vector2.new(0.5, 0),

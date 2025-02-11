@@ -10,6 +10,8 @@ local TblUtil = require(Packages["table-util"])
 local Sizing = require(ReplicatedStorage.Shared.Sizing)
 local Rat = ReplicatedStorage.Assets.RatRig
 
+local Rats = require(ReplicatedStorage.Shared.Rats)
+
 --> Sanity Check
 local function isTouchValid(Character, PartPos, Sizing_)
     local humanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
@@ -144,17 +146,26 @@ function CharacterService:LoadRat(Player: Player)
         local OldChar = Player.Character
         newRat.Name = Player.Name
         newRat.Parent = workspace
+        newRat:SetAttribute("RatType", EquippedRat)
+
+        --> Set Collision Groups
+        if Player:HasTag("VIP") then
+            for _,Part: Part in (newRat:GetDescendants()) do
+                if not Part:IsA("BasePart") then continue end
+                Part.CollisionGroup = "VIP"
+            end
+        end
     
         --> Remove character
         Player.Character = newRat
         --> Find a spawnpoint
-        local Spawnpoints = workspace.Spawnpoints:GetChildren()
+        local IsVip = Player:HasTag("VIP")
+        local Spawnpoints = if not IsVip then workspace.Spawnpoints:GetChildren() else workspace.VIPSpawnpoints:GetChildren()
         local Location = Spawnpoints[math.random(1, #Spawnpoints)].CFrame
         newRat:PivotTo(Location)
     
         OldChar:Destroy()
         --self.Sizes[Player.Name] = 1
-        --self.Client.Sizes:Set(TblUtil.Copy(self.Server.Sizes, true))
         if not self.Sizes[Player.Name] then
             self.Sizes[Player.Name] = 1
         end
@@ -162,6 +173,7 @@ function CharacterService:LoadRat(Player: Player)
     
         self.Client.ResetCamera:Fire(Player, newRat)
         Player:SetAttribute("IsRat", true)
+        self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
         
         Player.Character.Humanoid.Died:Once(function()
             Player:SetAttribute("IsRat", false)
@@ -201,7 +213,7 @@ function CharacterService.Client:EatFood(Player: Player, Food: Instance)
     if Food:GetAttribute("Eaten") then return false end
     if isTouchValid(Character, FoodPos, self.Server.Sizes[Player.Name]) then 
 
-        local FoodAmount = Food:GetAttribute("Size")
+        local FoodAmount = Food:GetAttribute("Size")*Rats[Character:GetAttribute("RatType")].GrowthAccelerator
         if Player:HasTag("DoubleCollections") then
             FoodAmount *= 2
         end
@@ -232,7 +244,8 @@ function CharacterService.Client:EatRat(Player: Player, Rat: Model)
     if isTouchValid(Character, FoodPos, self.Server.Sizes[Player.Name]) then 
 
         --> This will NOT happen eventually.
-        local FoodAmount = Size
+        local FoodAmount = Size*Rats[Character:GetAttribute("RatType")].GrowthAccelerator
+
         if Player:HasTag("DoubleCollections") then
             FoodAmount *= 2
         end

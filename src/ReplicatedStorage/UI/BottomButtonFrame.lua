@@ -66,6 +66,7 @@ local function BottomBarFrame(props)
                         NotificationController:Notify(Msg, Context)
                     end)
                 end,
+                Price = 29,
             }),
             NukeButton = Create(BottomBarButton, {
                 ButtonGradient = ColorSequence.new({
@@ -82,6 +83,7 @@ local function BottomBarFrame(props)
                         NotificationController:Notify(Msg, Context)
                     end)
                 end,
+                Price = 99,
             }),
             ShieldButton = Create(BottomBarButton, {
                 ButtonGradient = ColorSequence.new({
@@ -98,6 +100,7 @@ local function BottomBarFrame(props)
                         NotificationController:Notify(Msg, Context)
                     end)
                 end,
+                Price = 79,
             }),
         }),
         Play = Create(BottomBarButton, {
