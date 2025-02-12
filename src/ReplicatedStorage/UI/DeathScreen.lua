@@ -20,6 +20,7 @@ local Component = Roact.Component:extend("DeathScreen")
 Component.defaultProps = {
     YourSize = 10,
     TheirSize = 20,
+    TheirPlayerId = 6143375,
 }
 
 function Component:init(props)
@@ -28,7 +29,6 @@ function Component:init(props)
     SecondsLeft = 7,
   })
   self.Controls = require(Players.LocalPlayer.PlayerScripts.PlayerModule):GetControls()
-
 end
 
 function Component:didMount()
@@ -55,6 +55,12 @@ function Component:willUpdate(nextProps, nextState)
 end
 
 function Component:render()
+  local userId = self.props.MostRecentKiller.UserId
+  local thumbType = Enum.ThumbnailType.HeadShot
+  local thumbSize = Enum.ThumbnailSize.Size420x420
+  local content, isReady = Players:GetUserThumbnailAsync(userId, thumbType, thumbSize)
+
+
   return Create("Frame", {
     AnchorPoint = Vector2.new(0.5, 0.5),
     BackgroundColor3 = Color3.fromRGB(0, 0, 0),
@@ -656,7 +662,7 @@ function Component:render()
       Size = UDim2.fromScale(0.8, 0.375),
     }, {
       ImageLabel = Create("ImageLabel", {
-        Image = "rbxassetid://136565803955003",
+        Image = content,
         ScaleType = Enum.ScaleType.Fit,
         BackgroundColor3 = Color3.fromRGB(255, 255, 255),
         BackgroundTransparency = 1,

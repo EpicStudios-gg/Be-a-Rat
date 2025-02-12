@@ -52,6 +52,7 @@ local CharacterService = Knit.CreateService{
 
 function CharacterService:KnitStart()
     DataService = Knit.GetService("DataService")
+    ProductService = Knit.GetService("ProductService")
 end
 
 function CharacterService:ForceKill(Player: Player)
@@ -176,6 +177,10 @@ function CharacterService:LoadRat(Player: Player)
         Player:SetAttribute("IsRat", true)
         self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
         Nuke:Shield(Player)
+
+        newRat.Changed:Connect(function()
+            newRat.Humanoid.WalkSpeed = 55
+        end)
         
         Player.Character.Humanoid.Died:Once(function()
             Player:SetAttribute("IsRat", false)
@@ -211,6 +216,12 @@ end
 function CharacterService.Client:EatFood(Player: Player, Food: Instance)
     local Character = Player.Character
     local FoodPos = Food:GetPivot().Position
+    if Food:GetAttribute("Shield") then
+        Food:SetAttribute("Eaten", true)
+        Food:Destroy()
+        Nuke:Shield(Player)
+        return true
+    end
     if Food:GetAttribute("Size") > self.Size:GetFor(Player) then return false end
     if Food:GetAttribute("Eaten") then return false end
     if isTouchValid(Character, FoodPos, self.Server.Sizes[Player.Name]) then 

@@ -39,8 +39,9 @@ function Edible:Start()
         Size = self.Instance:GetAttribute("Size"),
         Adornee = self.Instance,
         PlayerSize = 1,
-
+        Shield = self.Instance:GetAttribute("Shield")
     })
+    local Shield = self.Instance:GetAttribute("Shield")
     
     self.Part.Size = if self.Instance:IsA("Model") then self.Instance:GetExtentsSize() else self.Instance.Size
 
@@ -50,7 +51,8 @@ function Edible:Start()
         Roact.update(self.mounted, Create(SizeTxt, {
             Size = self.Instance:GetAttribute("Size"),
             Adornee = self.Instance,
-            PlayerSize = Size
+            PlayerSize = Size,
+            Shield = self.Instance:GetAttribute("Shield")
         }))
     end))
     self._trove:Add(function()
@@ -64,6 +66,9 @@ function Edible:Start()
             if Result then
                 self.Eaten = true
                 SoundService.EatSound:Play()
+                if Shield then
+                    SoundService.Shield:Play()
+                end
                 workspace.Terrain.Attachment.CFrame = Location
                 workspace.Terrain.Attachment.ParticleEmitter:Emit(10)
             end

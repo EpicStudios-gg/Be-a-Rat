@@ -13,10 +13,8 @@ local dataTemplate = {
 	DoubleSizes = 0,
 	Shields = 0,
 	EquippedRat = "Basic",
-	DailyRewards = {
-		LastLoginDay = 0,
-		Streak = 0,
-	},
+	LastLoginDay = 1739318400,
+	Spins = 1,
     Skins = {
 		
     },

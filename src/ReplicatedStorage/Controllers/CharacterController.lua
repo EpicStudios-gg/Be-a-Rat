@@ -75,6 +75,7 @@ function CharacterController:KnitStart()
                 if PlayerSizes[Player.Name] then
                     if Player == Players.LocalPlayer then
                         Char:ScaleTo(Sizing(PlayerSizes[Player.Name]))
+                        Char.Humanoid.WalkSpeed = 55
                     else
                         local Comp = EdibleRat:FromInstance(Char)
                         local Cylinder = Char:FindFirstChild("Cylinder")
