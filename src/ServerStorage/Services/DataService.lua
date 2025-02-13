@@ -14,6 +14,7 @@ local dataTemplate = {
 	Shields = 0,
 	EquippedRat = "Basic",
 	LastLoginDay = 1739318400,
+	LoginStreak = 0,
 	Spins = 1,
     Skins = {
 		
