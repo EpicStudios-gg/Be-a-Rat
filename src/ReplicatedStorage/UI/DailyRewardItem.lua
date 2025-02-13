@@ -31,7 +31,7 @@ local function DailyReward(props)
             end)
           end,
         }),
-        
+
         uicorner = Create("UICorner", {
           CornerRadius = UDim.new(0.1, 0),
         }),
@@ -63,7 +63,7 @@ local function DailyReward(props)
       
         claimed = Create("TextLabel", {
           FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
-          Text = if claimed then "CLAIMED" else "GEMS",
+          Text = if claimed then "CLAIMED" elseif Unlocked then "CLICK TO CLAIM" else "GEMS",
           TextColor3 = Color3.fromRGB(255, 255, 255),
           TextScaled = true,
           TextSize = 14,
