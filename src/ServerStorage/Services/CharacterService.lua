@@ -45,6 +45,7 @@ local CharacterService = Knit.CreateService{
         MostRecentSize = Knit.CreateProperty(0),
         DeathScreen = Knit.CreateSignal(),
         CloseButtons = Knit.CreateSignal(),
+        CashReward = Knit.CreateSignal(),
     },
     Sizes = {},
     RatSquareFunctions = {},
@@ -273,6 +274,11 @@ function CharacterService.Client:EatRat(Player: Player, Rat: Model)
         self.MostRecentSize:SetFor(Enemy, Size)
         self.MostRecentKiller:SetFor(Enemy, Player)
         self.DeathScreen:Fire(Enemy)
+
+        local EnemyCash = select(2, DataService:GetKey(Enemy, "Cash"):await())
+        EnemyCash += math.clamp((Size)/10, 1, 150000)
+        DataService:SetKey(Enemy, "Cash", EnemyCash)
+        self.CashReward:Fire(Enemy, EnemyCash)
 
         return true
     else
