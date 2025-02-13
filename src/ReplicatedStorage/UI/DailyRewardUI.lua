@@ -10,6 +10,12 @@ local Create = Roact.createElement
 
 local DailyRewards = Roact.Component:extend("DailyRewards")
 
+function DailyRewards:init(props)
+  self:setState({
+    visible = true
+  })
+end
+
 function DailyRewards:didMount()
 
 end
@@ -19,7 +25,6 @@ function DailyRewards:willUnmount()
 end
 
 function DailyRewards:render()
-
   local RewardChildren = {}
   RewardChildren.ListLayout = Create("UIListLayout", {
     Padding = UDim.new(0.025, 0),
@@ -40,6 +45,7 @@ function DailyRewards:render()
 
     return Create("ScreenGui", {
       ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+      Enabled = self.state.Visible
     }, {
       Create("Frame", {
         AnchorPoint = Vector2.new(0.5, 0.5),
@@ -76,6 +82,17 @@ function DailyRewards:render()
         }, {
           stroke = Create("UIStroke", {
             Thickness = 2.5,
+          }),
+
+          CloseButton = Create("TextButton", {
+            Size = UDim2.fromScale(1, 1),
+            BackgroundTransparency = 1,
+            Text = "",
+            [Roact.Event.Activated] = function()
+              self:setState({
+                Visible = false
+              })
+            end
           }),
     
           gradient = Create("UIGradient", {
