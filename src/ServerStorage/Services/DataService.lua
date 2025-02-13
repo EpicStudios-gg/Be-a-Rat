@@ -13,8 +13,30 @@ local dataTemplate = {
 	DoubleSizes = 0,
 	Shields = 0,
 	EquippedRat = "Basic",
-	LastLoginDay = 1739318400,
+	LastLoginDay = 1,
 	LoginStreak = 0,
+	RewardsToClaim = {
+		[1] = {
+			Unlocked = false,
+			Claimed = false,
+		},
+		[2] = {
+			Unlocked = false,
+			Claimed = false,
+		},
+		[3] = {
+			Unlocked = false,
+			Claimed = false,
+		},
+		[4] = {
+			Unlocked = false,
+			Claimed = false,
+		},
+		[5] = {
+			Unlocked = false,
+			Claimed = false,
+		}
+	},
 	Spins = 1,
     Skins = {
 		

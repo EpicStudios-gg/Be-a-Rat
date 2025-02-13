@@ -4,6 +4,7 @@ local Knit = require(Packages.knit)
 
 local HUDRodux = require(ReplicatedStorage.Client.Rodux.HUD)
 local InventoryRodux = require(ReplicatedStorage.Client.Rodux.Inventory)
+local DailyRewards = require(ReplicatedStorage.Client.Rodux.DailyRewards)
 
 local DataController = Knit.CreateController{
     Name = "DataController",
@@ -31,6 +32,12 @@ function DataController:KnitStart()
         InventoryRodux:dispatch{
             type = 'Equipped',
             Equipped = if Profile.EquippedRat then Profile.EquippedRat else "Basic",
+        }
+        DailyRewards:dispatch{
+            type = "Update",
+            RewardsToClaim = Profile.RewardsToClaim,
+            LoginStreak = Profile.LoginStreak,
+            LastLoginDay = Profile.LastLoginDay
         }
     end)
 

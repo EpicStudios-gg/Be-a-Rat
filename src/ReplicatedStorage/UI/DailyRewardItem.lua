@@ -1,6 +1,9 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Roact = require(Packages.roact)
+local Knit = require(Packages.knit)
+
+local DailyRewardsService = Knit.GetService("DailyRewardsService")
 
 local Create = Roact.createElement
 
@@ -8,6 +11,7 @@ local function DailyReward(props)
     local day = props.Day 
     local claimed = props.Claimed
     local Reward = props.Reward
+    local Unlocked = props.Unlocked
 
     return Create("Frame", {
         BackgroundColor3 = Color3.fromRGB(44, 44, 44),
@@ -17,6 +21,17 @@ local function DailyReward(props)
         Size = UDim2.fromScale(0.9, 0.9),
         SizeConstraint = Enum.SizeConstraint.RelativeYY,
       }, {
+        Claim = Create("TextButton", {
+          Size = UDim2.fromScale(1, 1),
+          BackgroundTransparency = 1,
+          Text = "",
+          [Roact.Event.Activated] = function()
+            DailyRewardsService:ClaimReward(day):andThen(function(Result)
+              print(Result)
+            end)
+          end,
+        }),
+        
         uicorner = Create("UICorner", {
           CornerRadius = UDim.new(0.1, 0),
         }),

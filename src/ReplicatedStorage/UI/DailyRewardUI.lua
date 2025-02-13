@@ -1,10 +1,25 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Packages = ReplicatedStorage.Packages
 local Roact = require(Packages.roact)
+local RoactRodux = require(Packages["roact-rodux"])
+
+local DailyRewardItem = require(script.Parent.DailyRewardItem)
+local DailyRewardsValues = require(ReplicatedStorage.Shared.DailyRewards)
 
 local Create = Roact.createElement
 
-local function DailyReward(props)
+local DailyRewards = Roact.Component:extend("DailyRewards")
+
+function DailyRewards:didMount()
+
+end
+
+function DailyRewards:willUnmount()
+
+end
+
+function DailyRewards:render()
+
   local RewardChildren = {}
   RewardChildren.ListLayout = Create("UIListLayout", {
     Padding = UDim.new(0.025, 0),
@@ -14,6 +29,14 @@ local function DailyReward(props)
     VerticalAlignment = Enum.VerticalAlignment.Center,
   })
 
+  for Index, Reward in ipairs (self.props.RewardsToClaim) do
+    RewardChildren[`Day{Index}`] = Create(DailyRewardItem, {
+      Day = Index,
+      Claimed = Reward.Claimed,
+      Reward = DailyRewardsValues[Index],
+      Unlocked = Reward.Unlocked,
+    })
+  end
 
     return Create("ScreenGui", {
       ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
@@ -147,4 +170,17 @@ local function DailyReward(props)
     })
 end
 
-return DailyReward
+
+DailyRewards = RoactRodux.connect(
+    function(state, props)
+        return {
+            RewardsToClaim = state.RewardsToClaim
+        }
+    end,
+    function(dispatch)
+
+    end
+)(DailyRewards)
+
+
+return DailyRewards
