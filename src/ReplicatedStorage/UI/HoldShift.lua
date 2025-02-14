@@ -23,7 +23,6 @@ end
 
 function Stamina:didMount()
     self.StaminaConnection = UserInputService.InputBegan:Connect(function(Input, Processed)
-        if Processed then return end
         if CharacterController.Stamina <= 10 then return end
         if Input.KeyCode == Enum.KeyCode.LeftShift then
             CharacterController.Sprinting = true
@@ -31,7 +30,6 @@ function Stamina:didMount()
     end)
 
     self.StaminaConnection2 = UserInputService.InputEnded:Connect(function(Input, Processed)
-        if Processed then return end
         if Input.KeyCode == Enum.KeyCode.LeftShift then
             CharacterController.Sprinting = false
         end
