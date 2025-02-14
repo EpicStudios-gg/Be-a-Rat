@@ -52,8 +52,10 @@ function CharacterController:KnitStart()
                     self.ChangedEvent:Fire(self.Stamina)
                 else
                     self.WalkSpeed = 55
-                    self.Stamina += 0.25
-                    self.ChangedEvent:Fire(self.Stamina)
+                    if self.Stamina < 100 then
+                        self.Stamina += 0.25
+                        self.ChangedEvent:Fire(self.Stamina)
+                    end
                 end
             end
         end
