@@ -5,6 +5,13 @@ local Trove = require(Packages.trove)
 local Component = require(Packages.component)
 local Knit = require(Packages.knit)
 local Roact = require(Packages.roact)
+local PolicyService = game:GetService("PolicyService")
+
+local Player = Players.LocalPlayer
+
+local Success,Result = pcall(function()
+    return PolicyService:GetPolicyInfoForPlayerAsync(Player)
+end)
 
 local EggData = require(ReplicatedStorage.Shared.Eggs)
 
@@ -57,6 +64,12 @@ function Eggs:CreateUi()
     newUI = Roact.createElement(PromptComponent, {
         Message = `Would you like to buy this {self.Instance.Name} egg for {EggData[self.Instance.Name].Price} cash?`,
         YesCallback = function()
+            if Success then
+                if Result.ArePaidRandomItemsRestricted then
+                    NotificationController:Notify(`Random items are banned in your region!`, `Negative`)
+                    return
+                end
+            end
             LootboxService:PurchaseEgg(self.Instance.Name):andThen(function(result, item)
                 if result then
                     Knit.GetController("ProductController"):HatchEgg(self.Instance.Name, item)
