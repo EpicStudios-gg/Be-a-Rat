@@ -27,6 +27,7 @@ local ShopFrame = require(UI.ShopFrame)
 local InventoryFrame = require(UI.Inventory)
 local AutoFarmButton = require(UI.AutoFarmButton)
 local DailyRewards = require(UI.DailyRewardUI)
+local TimedRewards = require(UI.PlaytimeRewards)
 
 --> Relevant Stores
 local HUDStore = require(Rodux.HUD)
@@ -34,6 +35,7 @@ local ShopStore = require(Rodux.Shop)
 local InventoryStore = require(Rodux.Inventory)
 local AutoFarmStore = require(Rodux.AutoFarm)
 local DailyRewardsStore = require(Rodux.DailyRewards)
+local TimedRewardsStore = require(Rodux.TimedRewards)
 
 local HudUi = Create("ScreenGui", {
     ResetOnSpawn = false,
@@ -115,6 +117,20 @@ local DailyRewardsUI = Create("ScreenGui", {
     })
 })
 
+local TimedRewardsUI = Create("ScreenGui", {
+    ResetOnSpawn = false,
+    IgnoreGuiInset = true,
+    ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+}, {
+    StoreProvider = Create(RoactRodux.StoreProvider, {
+        store = TimedRewardsStore
+    }, {
+        TimedRewards = Create(TimedRewards, {
+            Visible = false,
+        })
+    })
+})
+
 local InventoryUi = Create("ScreenGui", {
     ResetOnSpawn = false,
     IgnoreGuiInset = false,
@@ -138,4 +154,5 @@ Roact.mount(ShopUi, PlayerGui, `Shop`)
 Roact.mount(InventoryUi, PlayerGui, `Inventory`)
 Roact.mount(AutoFarmUi, PlayerGui, 'AutoFarm')
 Roact.mount(DailyRewardsUI, PlayerGui, 'DailyRewards')
+Roact.mount(TimedRewardsUI, PlayerGui, 'TimedRewards')
 --Roact.mount(testDeathScreen, PlayerGui)
