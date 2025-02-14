@@ -26,6 +26,25 @@ function Nuke:Fire(Player: Player)
     end
 end
 
+function Nuke:AndSteal(Player: Player)
+    local ProductService = Knit.GetService("ProductService")
+    local CharacterService = Knit.GetService("CharacterService")
+
+    -- Player is the player unaffected by the nuke.
+    SoundService.NukeSound:Play()
+    task.wait(3)
+    ProductService.Client.NukeLighting:FireAll()
+    task.wait(2)
+    SoundService.NukeSound:Stop()
+    SoundService.explosion:Play()
+    for _,Plr in (Players:GetPlayers()) do
+        if not Plr:GetAttribute("IsRat") then continue end
+        if Plr:GetAttribute("Shield") then continue end 
+        if Plr == Player then continue end
+        CharacterService:ForceKillAndSteal(Player, Plr.Character) 
+    end
+end
+
 function Nuke:Shield(Player: Player)
     local Highlight = Instance.new("Highlight")
     Highlight.Parent = Player.Character

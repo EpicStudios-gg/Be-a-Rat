@@ -79,7 +79,7 @@ function CharacterService:ForceKill(Player: Player)
     end)
 end
 
-function CharacterService:RevengeAndSteal(Player: Player)
+function CharacterService:ForceKillAndSteal(Player: Player)
     return Promise.new(function(Resolve, Reject)
         local MostRecentKiller = self.Client.MostRecentKiller:GetFor(Player)
         local Size = self.Client.Size:GetFor(MostRecentKiller)
@@ -98,22 +98,13 @@ function CharacterService:RevengeAndSteal(Player: Player)
         self.Client.MostRecentSize:SetFor(MostRecentKiller, Size)
         self.Client.MostRecentKiller:SetFor(MostRecentKiller, Player)
         self.Client.DeathScreen:Fire(MostRecentKiller)
+        Resolve('Active')
+    end)
+end
 
-        --> Set size of player.
-        self.Client.Size:SetFor(Player, Size)
-        Player.leaderstats.Size.Value = Size
-        self.Sizes[Player.Name] = Size
-        self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
-
-        task.spawn(function()
-            local Char = Player.Character or Player.CharacterAdded:Wait()
-            if Char:FindFirstChild("Cylinder") then
-                Char = Player.CharacterAdded:Wait()
-            end
-            self:LoadRat(Player):andThen(function()
-                self.Client.CloseButtons:Fire(Player)
-            end):catch(warn)
-        end)
+function CharacterService:RevengeAndSteal(Player: Player, RatModel: Player)
+    return Promise.new(function(Resolve, Reject)
+        self:NukeRat(Player, RatModel)
 
         Resolve('Active')
     end)
@@ -245,6 +236,38 @@ function CharacterService.Client:EatFood(Player: Player, Food: Instance)
         warn("Rat is nowhere near")
         return false
     end
+end
+
+function CharacterService:NukeRat(Player: Player, Rat: Model)
+    local Character = Player.Character
+    local FoodPos = Rat:GetPivot().Position
+    local Enemy = Players:GetPlayerFromCharacter(Rat)
+    local Size = self.Client.Size:GetFor(Enemy)
+    if Enemy:GetAttribute("Shield") then return false end
+    if Rat.Humanoid.Health == 0 then return false end
+
+    --> This will NOT happen eventually.
+    local FoodAmount = Size*Rats[Character:GetAttribute("RatType")].GrowthAccelerator
+
+    if Player:HasTag("DoubleCollections") then
+        FoodAmount *= 2
+    end
+    local FoodEaten = self.Client.Size:GetFor(Player)
+    local newSize = FoodEaten + FoodAmount
+    self.Client.Size:SetFor(Player, newSize)
+    Player.leaderstats.Size.Value = newSize
+    self.Sizes[Player.Name] = newSize
+    self.Client.Sizes:Set(TblUtil.Copy(self.Sizes, true))
+
+    Rat.Humanoid:TakeDamage(100)
+    self.Client.MostRecentSize:SetFor(Enemy, Size)
+    self.Client.MostRecentKiller:SetFor(Enemy, Player)
+    self.Client.DeathScreen:Fire(Enemy)
+
+    local EnemyCash = select(2, DataService:GetKey(Enemy, "Cash"):await())
+    EnemyCash += math.clamp((Size)/10, 1, 150000)
+    DataService:SetKey(Enemy, "Cash", EnemyCash)
+    self.Client.CashReward:Fire(Enemy, EnemyCash)
 end
 
 function CharacterService.Client:EatRat(Player: Player, Rat: Model)

@@ -32,6 +32,7 @@ function Edible:Start()
         Size = self.Size,
         Adornee = self.Instance.Cylinder,
         PlayerSize = 1,
+        PlayerName = self.Instance.Name
     })
 
     self.mounted = Roact.mount(self.ui, Players.LocalPlayer:WaitForChild("PlayerGui"))
@@ -40,7 +41,8 @@ function Edible:Start()
         Roact.update(self.mounted, Create(SizeTxt, {
             Size = self.Size,
             Adornee = self.Instance.Cylinder,
-            PlayerSize = Size
+            PlayerSize = Size,
+            PlayerName = self.Instance.Name
         }))
     end))
 

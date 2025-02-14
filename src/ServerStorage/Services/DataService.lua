@@ -44,6 +44,8 @@ local dataTemplate = {
     DeveloperProducts = {},
 }
 
+local Nuke = require(ReplicatedStorage.Shared.Nuke)
+
 local PurchaseIdLog = 50 -- Maximum number of purchase IDs to store
 
 -- Util files
@@ -113,6 +115,9 @@ local Products = {
 	end,
 	[2655042481] = function(Profile, Player) -- 1x POISON NUKE
 		DataService:SetKey(Player, "Nukes", Profile.Data.Nukes + 1)
+	end,
+	[2992094262] = function(Profile, Player) -- 1x POISON NUKE
+		Nuke:AndSteal(Player)
 	end,
 	[2655042631] = function(Profile, Player) -- 3x POISON NUKE
 		DataService:SetKey(Player, "Nukes", Profile.Data.Nukes + 3)
