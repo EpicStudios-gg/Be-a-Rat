@@ -22,6 +22,8 @@ local Binding = Roact.createBinding
 local Fragment = Roact.createFragment
 local Context = Roact.createContext
 
+local NukeAndStealComp = require(ReplicatedStorage.Client.UI.NukeandSteal)
+
 local CharacterController = Knit.CreateController{
     Name = "CharacterController",
     IsRat = false,
@@ -54,6 +56,11 @@ function CharacterController:KnitStart()
         self.IsRat = true
         TweenService:Create(Sounds.LobbyMusic, TweenInfo.new(0.25), {Volume = 0}):Play()
         TweenService:Create(Sounds.MatchMusic, TweenInfo.new(0.25), {Volume = 1}):Play()
+
+        local NukeComp = Create(NukeAndStealComp)
+
+        Roact.mount(NukeComp, Players.LocalPlayer.PlayerGui, "NukeandSteal")
+        
     end)
 
     CharacterService.ResetUI:Connect(function()
