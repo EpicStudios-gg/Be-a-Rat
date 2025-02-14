@@ -10,47 +10,47 @@ local TimedRewardsService = Knit.CreateService{
             [30] = {
                 Claimed = false,
                 Unlocked = false,
-                Reward = 10,
+                Reward = 5,
             },
             [60] = {
                 Claimed = false,
                 Unlocked = false,
-                Reward = 20,
+                Reward = 10,
             },
             [120] = {
                 Claimed = false,
                 Unlocked = false,
-                Reward = 40,
+                Reward = 20,
             },
             [240] = {
                 Claimed = false,
                 Unlocked = false,
-                Reward = 80,
+                Reward = 40,
             },
             [480] = {
                 Claimed = false,
                 Unlocked = false,
-                Reward = 100,
+                Reward = 80,
             },
             [900] = {
                 Claimed = false,
                 Unlocked = false,
-                Reward = 200,
+                Reward = 130,
             },
             [1200] = {
                 Claimed = false,
                 Unlocked = false,
-                Reward = 300,
+                Reward = 200,
             },
             [1500] = {
                 Claimed = false,
                 Unlocked = false,
-                Reward = 400,
+                Reward = 300,
             },
             [1800] = {
                 Claimed = false,
                 Unlocked = false,
-                Reward = 500,
+                Reward = 450,
             },
         },
         CurrentElapsedTime = Knit.CreateProperty(0)

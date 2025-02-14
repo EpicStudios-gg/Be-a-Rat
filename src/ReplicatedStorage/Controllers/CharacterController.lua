@@ -27,13 +27,37 @@ local NukeAndStealComp = require(ReplicatedStorage.Client.UI.NukeandSteal)
 local CharacterController = Knit.CreateController{
     Name = "CharacterController",
     IsRat = false,
+    WalkSpeed = 55,
+    Sprinting = false,
+    Stamina = 100,
+    ChangedEvent = Instance.new("BindableEvent")
 }
 
 function CharacterController:KnitStart()
+    StaminaComp = require(ReplicatedStorage.Client.UI.HoldShift)
     CharacterService = Knit.GetService("CharacterService")
     EdibleRat = require(ReplicatedStorage.Client.Components.EdibleRat)
     Sounds.LobbyMusic:Play()
     Sounds.MatchMusic:Play()
+
+    task.spawn(function()
+        while task.wait(0.1) do
+            pcall(function()
+                Players.LocalPlayer.Character.Humanoid.WalkSpeed = self.WalkSpeed
+            end)
+            if self.IsRat then
+                if self.Sprinting and self.Stamina > 0 then
+                    self.WalkSpeed = 65
+                    self.Stamina -= 1
+                    self.ChangedEvent:Fire(self.Stamina)
+                else
+                    self.WalkSpeed = 55
+                    self.Stamina += 0.25
+                    self.ChangedEvent:Fire(self.Stamina)
+                end
+            end
+        end
+    end)
 
     --> Sets up new rat!
     CharacterService.ResetCamera:Connect(function(newRat: Model)
@@ -58,9 +82,16 @@ function CharacterController:KnitStart()
         TweenService:Create(Sounds.MatchMusic, TweenInfo.new(0.25), {Volume = 1}):Play()
 
         local NukeComp = Create(NukeAndStealComp)
+        local StaminaComp = Create(StaminaComp, {
+            Changed = self.ChangedEvent,
+        })
 
         Roact.mount(NukeComp, Players.LocalPlayer.PlayerGui, "NukeandSteal")
-        
+        local mounted = Roact.mount(StaminaComp, Players.LocalPlayer.PlayerGui, "Stamina")
+
+        Humanoid.Died:Once(function()
+            Roact.unmount(mounted)
+        end)
     end)
 
     CharacterService.ResetUI:Connect(function()
@@ -83,7 +114,7 @@ function CharacterController:KnitStart()
                     if Player == Players.LocalPlayer then
                         Char:ScaleTo(Sizing(PlayerSizes[Player.Name]))
                         --Scale(Char.Cylinder, Sizing(PlayerSizes[Player.Name]))
-                        Char.Humanoid.WalkSpeed = 55
+                        Char.Humanoid.WalkSpeed = self.WalkSpeed
                     else
                         local Comp = EdibleRat:FromInstance(Char)
                         local Cylinder = Char:FindFirstChild("Cylinder")
